@@ -262,8 +262,8 @@
   });
 
   L.push({
-    id: 'abd-bosniak', cat: 'Abdomen', mod: 'CT', lvl: 3, ort: 'Beides', title: 'Komplexe Nierenzyste links (Bosniak)', side: 'links', measure: true,
-    klinik: '61-jähriger Patient, im Ultraschall zystische Läsion der linken Niere mit Septen. Keine Beschwerden, Nierenfunktion normal.',
+    id: 'abd-bosniak', cat: 'Abdomen', mod: 'CT', lvl: 3, ort: 'Beides', title: 'Komplexe Nierenzyste rechts (Bosniak)', side: 'rechts', measure: true,
+    klinik: '61-jähriger Patient, im Ultraschall zystische Läsion der rechten Niere mit Septen. Keine Beschwerden, Nierenfunktion normal.',
     frage: 'Charakterisierung der zystischen Nierenläsion (Bosniak)?',
     img: {
       reg: 'abdomen', series: ['ct', 'ctv'], n: 24, z0: .2, z1: .9, win: 'weichteil',
@@ -273,17 +273,17 @@
         S(.39, .41, .5, .3, .006, 'soft', { v: { ct: 35, ctv: 95 }, z: [.45, .55], flat: true, e: .3 })]
     },
     find: [
-      { t: 'Zystische Läsion der linken Niere (ca. 35 mm)', w: 2, crit: true, k: ['zyst', 'zystisch'] },
+      { t: 'Zystische Läsion der rechten Niere (ca. 35 mm)', w: 2, crit: true, k: ['zyst', 'zystisch'] },
       { t: 'Verdicktes (≥4 mm) KM-anreicherndes Septum', w: 3, k: ['septum', 'septen', 'septier', '4 mm', 'verdickt'] },
       { t: 'Messbares Enhancement (>20 HE Dichteanstieg)', w: 2, k: ['enhancement', 'anreicher', 'he', 'hu', 'dichteanstieg', 'kontrastmittelaufnahme'] },
       { t: 'Kein solider Knoten (≥4 mm, konvex) abgrenzbar', w: 1, neg: true, k: ['knoten', 'nodul', 'solider anteil', 'solide anteile'] },
       { t: 'Vena renalis frei / keine Lymphknoten', w: 1, k: ['vena renalis', 'nierenvene', 'lymph'] }
     ],
-    dx: { t: 'Komplexe zystische Nierenläsion links, Bosniak III', k: ['bosniak', 'komplexe zyste', 'zystische raumforderung', 'zystische laesion', 'zystische läsion'] },
+    dx: { t: 'Komplexe zystische Nierenläsion rechts, Bosniak III', k: ['bosniak', 'komplexe zyste', 'zystische raumforderung', 'zystische laesion', 'zystische läsion'] },
     cls: { n: 'Bosniak-Klassifikation 2019', a: 'Bosniak III (≥1 anreicherndes dickes Septum ≥4 mm) – Malignitätsrisiko ca. 50 %', k: ['bosniak iii', 'bosniak 3', 'iii'], info: 'Bosniak 2019 (CT/MRT): I glatt, dünnwandig (≤2 mm), wasseräquivalent, keine Septen; II u. a. wenige (1–3) dünne Septen, homogen hyperdens ≥70 HE nativ, nicht anreichernd; IIF glatte minimal verdickte (3 mm) anreichernde Wand/Septen oder viele (≥4) dünne Septen; III ≥1 anreichernde dicke (≥4 mm) Wand/Septum oder irreguläre ≤3 mm Protrusion; IV anreichernder Knoten ≥4 mm (stumpfwinklig) oder jeder Größe mit spitzem Winkel. Enhancement: Dichteanstieg ≥20 HE.' },
     ddx: ['Zystisches Nierenzellkarzinom', 'Multilokuläres zystisches Nephrom', 'Komplizierte (eingeblutete/infizierte) Zyste'],
-    befund: 'CT der Nieren nativ und nephrographisch. Am Unterpol der linken Niere zystische Läsion von 35 mm mit nativ wasseräquivalentem Inhalt (12 HE). Ein ca. 4–5 mm verdicktes Septum mit messbarem Enhancement (nativ 38 HE, nach KM 115 HE) sowie ein weiteres dünnes Septum. Kein abgrenzbarer solider Knoten. Glatte Außenkontur, keine Infiltration des Sinus renalis. Vena renalis frei, keine Lymphadenopathie. Rechte Niere unauffällig.',
-    beurteilung: 'Komplexe zystische Läsion der linken Niere (35 mm) mit verdicktem, KM-anreicherndem Septum – Bosniak III (Malignitätsrisiko ca. 50 %).\nEmpfehlung: urologische Vorstellung (Teilresektion vs. aktive Überwachung).',
+    befund: 'CT der Nieren nativ und nephrographisch. Am Unterpol der rechten Niere zystische Läsion von 35 mm mit nativ wasseräquivalentem Inhalt (12 HE). Ein ca. 4–5 mm verdicktes Septum mit messbarem Enhancement (nativ 38 HE, nach KM 115 HE) sowie ein weiteres dünnes Septum. Kein abgrenzbarer solider Knoten. Glatte Außenkontur, keine Infiltration des Sinus renalis. Vena renalis frei, keine Lymphadenopathie. Rechte Niere unauffällig.',
+    beurteilung: 'Komplexe zystische Läsion der rechten Niere (35 mm) mit verdicktem, KM-anreicherndem Septum – Bosniak III (Malignitätsrisiko ca. 50 %).\nEmpfehlung: urologische Vorstellung (Teilresektion vs. aktive Überwachung).',
     phr: ['„Septum von 4–5 mm Dicke mit messbarem Enhancement (Dichteanstieg >20 HE).“', '„Bosniak III gemäß Bosniak-Klassifikation 2019.“', 'Dichtewerte nativ und nach KM explizit angeben.'],
     pit: ['Ohne Nativphase kein Enhancement messbar – Protokoll prüfen.', 'Pseudoenhancement kleiner Zysten (<1,5 cm) durch Aufhärtung.'],
     rp: 'bosniak III renal cyst', ra: 'bosniak classification 2019'
@@ -402,7 +402,7 @@
   });
 
   L.push({
-    id: 'abd-pirads', cat: 'Abdomen', mod: 'MRT', lvl: 3, ort: 'Praxis', title: 'Prostata-MRT PI-RADS 5', side: 'links', measure: true,
+    id: 'abd-pirads', cat: 'Abdomen', mod: 'MRT', lvl: 3, ort: 'Praxis', title: 'Prostata-MRT PI-RADS 5', side: 'rechts', measure: true,
     klinik: '66-jähriger Patient, PSA 9,8 ng/ml (Anstieg von 5,1 in 1 Jahr), Prostatavolumen 40 ml, Tastbefund unauffällig. Keine Vorbiopsie.',
     frage: 'Signifikantes Prostatakarzinom? PI-RADS?',
     img: {
@@ -411,18 +411,18 @@
         E(.07, .16, .045, .035, 'prost', { v: { t2: .2, dwi: .92, adc: .12, t1km: .85 }, z: [.68, .86], e: .25 })]
     },
     find: [
-      { t: 'Fokale Läsion in der peripheren Zone links posterolateral (Midgland)', w: 3, crit: true, k: ['periphere zone', 'pz', 'peripher', 'posterolateral', 'laesion', 'läsion', 'herd'] },
+      { t: 'Fokale Läsion in der peripheren Zone rechts posterolateral (Midgland)', w: 3, crit: true, k: ['periphere zone', 'pz', 'peripher', 'posterolateral', 'laesion', 'läsion', 'herd'] },
       { t: 'Deutlich hyperintens in hoher b-Wert-DWI und hypointens im ADC', w: 3, crit: true, k: ['diffusionsrestrik', 'adc', 'dwi', 'b-wert', 'b1400', 'b 1400'] },
       { t: 'T2-hypointens, unscharf begrenzt', w: 1, k: ['t2-hypo', 't2 hypo', 'hypointens'] },
       { t: 'Größe ≥1,5 cm (ca. 18 mm)', w: 2, k: ['mm', 'cm', '1,5', '1,8'] },
       { t: 'Keine extraprostatische Ausdehnung / Samenblasen frei', w: 1, k: ['extraprostat', 'kapsel', 'samenblase', 'epe'] }
     ],
-    dx: { t: 'Hochgradiger Verdacht auf klinisch signifikantes Prostatakarzinom links peripher', k: ['prostatakarzinom', 'prostata-ca', 'karzinom', 'pca', 'signifikant'] },
+    dx: { t: 'Hochgradiger Verdacht auf klinisch signifikantes Prostatakarzinom rechts peripher', k: ['prostatakarzinom', 'prostata-ca', 'karzinom', 'pca', 'signifikant'] },
     cls: { n: 'PI-RADS v2.1', a: 'PI-RADS 5 (PZ: DWI-Score 5, ≥1,5 cm)', k: ['pi-rads 5', 'pirads 5', 'pi-rads5', 'pi rads 5'], info: 'Periphere Zone: DWI dominant – 4: fokal deutlich ADC-hypointens und b-hoch-hyperintens, <1,5 cm; 5: wie 4, aber ≥1,5 cm oder extraprostatische Ausdehnung. DCE positiv hebt PZ-DWI 3 auf 4. Transitionalzone: T2 dominant (DWI hebt 2→3 bzw. 3→4 an). Empfehlung bei PI-RADS ≥4 bzw. ≥3 je nach PSA-Dichte: MRT-gezielte Biopsie.' },
     ddx: ['Prostatitis (diffus, keilförmig)', 'Postbioptische Einblutung (T1-hyperintens)', 'BPH-Knoten in der TZ'],
-    befund: 'Multiparametrische MRT der Prostata (3 T). Prostatavolumen 40 ml (PSA-Dichte 0,25 ng/ml²). In der peripheren Zone links posterolateral im Mittelgeschoss (Sektor 7p/9p links) fokale, unscharf begrenzte T2-hypointense Läsion von 18 x 14 mm mit deutlicher Hyperintensität in der b1400-Diffusion und ausgeprägter ADC-Hypointensität (ADC ca. 650 µm²/s), frühes Enhancement in der DCE. Kapselkontakt ca. 8 mm, ohne Vorwölbung oder Kapseldurchbruch. Samenblasen und neurovaskuläre Bündel frei. Keine suspekten Lymphknoten, keine ossären Läsionen.',
-    beurteilung: 'PI-RADS 5: 18 mm messende Läsion der peripheren Zone links posterolateral (Mittelgeschoss) – hochgradiger Verdacht auf klinisch signifikantes Prostatakarzinom. Kein Hinweis auf extraprostatische Ausdehnung.\nEmpfehlung: MRT-gezielte (Fusions-)Biopsie plus systematische Biopsie.',
-    phr: ['„Fokale Läsion der peripheren Zone links posterolateral mit ausgeprägter Diffusionsrestriktion.“', '„PI-RADS 5 (PI-RADS v2.1).“', 'Lokalisation nach Sektorenschema angeben; PSA-Dichte berechnen.'],
+    befund: 'Multiparametrische MRT der Prostata (3 T). Prostatavolumen 40 ml (PSA-Dichte 0,25 ng/ml²). In der peripheren Zone rechts posterolateral im Mittelgeschoss (Sektor 7p/9p rechts) fokale, unscharf begrenzte T2-hypointense Läsion von 18 x 14 mm mit deutlicher Hyperintensität in der b1400-Diffusion und ausgeprägter ADC-Hypointensität (ADC ca. 650 µm²/s), frühes Enhancement in der DCE. Kapselkontakt ca. 8 mm, ohne Vorwölbung oder Kapseldurchbruch. Samenblasen und neurovaskuläre Bündel frei. Keine suspekten Lymphknoten, keine ossären Läsionen.',
+    beurteilung: 'PI-RADS 5: 18 mm messende Läsion der peripheren Zone rechts posterolateral (Mittelgeschoss) – hochgradiger Verdacht auf klinisch signifikantes Prostatakarzinom. Kein Hinweis auf extraprostatische Ausdehnung.\nEmpfehlung: MRT-gezielte (Fusions-)Biopsie plus systematische Biopsie.',
+    phr: ['„Fokale Läsion der peripheren Zone rechts posterolateral mit ausgeprägter Diffusionsrestriktion.“', '„PI-RADS 5 (PI-RADS v2.1).“', 'Lokalisation nach Sektorenschema angeben; PSA-Dichte berechnen.'],
     pit: ['Anteriores Fibromuskuläres Stroma physiologisch T2-dunkel – nicht als Läsion werten.', 'Zentrale Zone (basal, symmetrisch) ist ebenfalls physiologisch T2/ADC-dunkel.'],
     rp: 'prostate cancer PI-RADS 5 peripheral zone', ra: 'prostate cancer PI-RADS'
   });

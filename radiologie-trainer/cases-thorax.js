@@ -59,8 +59,8 @@
   });
 
   L.push({
-    id: 'thx-pneumonie', cat: 'Thorax', mod: 'Röntgen', lvl: 1, ort: 'Beides', title: 'Lobärpneumonie rechter Oberlappen', side: 'rechts',
-    klinik: '68-jähriger Patient, seit 3 Tagen Fieber 39,2 °C, produktiver Husten, Rasselgeräusche rechts apikal. CRP 210 mg/l.',
+    id: 'thx-pneumonie', cat: 'Thorax', mod: 'Röntgen', lvl: 1, ort: 'Beides', title: 'Pneumonie rechter Unterlappen', side: 'rechts',
+    klinik: '68-jähriger Patient, seit 3 Tagen Fieber 39,2 °C, produktiver Husten, Rasselgeräusche rechts basal. CRP 210 mg/l.',
     frage: 'Pneumonie?',
     img: {
       reg: 'xthorax', series: ['xr'], views: ['pa', 'lat'],
@@ -69,18 +69,18 @@
         E(.05, -.38, .3, .2, 'soft', { view: 'lat', e: .6, op: .6 })]
     },
     find: [
-      { t: 'Flächige Verschattung/Konsolidierung im rechten Oberlappen', w: 3, crit: true, k: ['oberlappen', 'konsolidierung', 'verschattung', 'infiltrat', 'transparenzminderung', 'verdichtung'] },
-      { t: 'Scharfe Begrenzung nach kaudal (kleiner Lappenspalt / Fissura minor)', w: 2, k: ['lappenspalt', 'fissur', 'minor', 'horizontal', 'scharf begrenzt'] },
+      { t: 'Flächige Verschattung/Konsolidierung im rechten Unterfeld (Unterlappen)', w: 3, crit: true, k: ['unterlappen', 'unterfeld', 'konsolidierung', 'verschattung', 'infiltrat', 'transparenzminderung', 'verdichtung'] },
+      { t: 'Silhouettenzeichen: rechtes Zwerchfell unscharf, rechter Herzrand erhalten (Unterlappen, nicht Mittellappen)', w: 2, k: ['silhouette', 'zwerchfell', 'herzrand', 'randunschärfe', 'randunschaerfe'] },
       { t: 'Positives Aerobronchogramm', w: 1, k: ['aerobronchogramm', 'bronchopneumogramm', 'luftbronchogramm'] },
       { t: 'Kein Pleuraerguss / keine Einschmelzung', w: 1, neg: true, k: ['erguss', 'erguß', 'einschmelz', 'abszess'] },
       { t: 'Herz/Mediastinum unauffällig', w: 1, k: ['herz', 'mediastinum'] }
     ],
-    dx: { t: 'Lobärpneumonie des rechten Oberlappens', k: ['pneumonie', 'lobaerpneumonie', 'lobärpneumonie', 'infiltrat'] },
+    dx: { t: 'Pneumonie des rechten Unterlappens', k: ['pneumonie', 'lobaerpneumonie', 'lobärpneumonie', 'infiltrat'] },
     cls: { n: 'Pneumonie-Muster', a: 'Lobär (Lobärpneumonie) – typisch für Pneumokokken', k: ['lobaer', 'lobär', 'pneumokokk'], info: 'Muster: lobär (Pneumokokken, Klebsiellen), bronchopneumonisch/lobulär (Staph. aureus, Haemophilus), interstitiell (viral, atypisch). Klinische Schwere: CRB-65. Radiologische Kontrolle nach 6–8 Wochen bei Rauchern/>50 J. zum Ausschluss eines poststenotischen Geschehens.' },
     ddx: ['Poststenotische Pneumonie/Atelektase bei zentralem Bronchialkarzinom (Volumenminderung, Golden-S-Zeichen)', 'Lungeninfarkt', 'Organisierende Pneumonie'],
-    befund: 'Vergleich: keine Voraufnahmen. Flächige, homogene Transparenzminderung im rechten Oberlappen, nach kaudal scharf durch den kleinen Lappenspalt (Fissura horizontalis) begrenzt, mit positivem Aerobronchogramm. Keine Volumenminderung. In der Seitaufnahme Projektion in den ventralen Oberlappen. Kein Pleuraerguss. Herz normal groß, Mediastinum mittelständig. Übrige Lunge frei.',
-    beurteilung: 'Lobärpneumonie des rechten Oberlappens. Kein Erguss.\nEmpfehlung: radiologische Verlaufskontrolle nach 6–8 Wochen bzw. nach Therapie zum Ausschluss eines zugrunde liegenden Prozesses (Alter, ggf. Raucheranamnese).',
-    phr: ['„Flächige Transparenzminderung im rechten Oberlappen mit positivem Aerobronchogramm.“', '„Nach kaudal scharf durch den kleinen Lappenspalt begrenzt.“', '„Infiltrat“ ist umgangssprachlich – „Konsolidierung/Transparenzminderung“ beschreibt, „Pneumonie“ interpretiert.'],
+    befund: 'Vergleich: keine Voraufnahmen. Flächige, unscharf begrenzte Transparenzminderung im rechten Unterfeld mit positivem Aerobronchogramm. Die rechte Zwerchfellkontur ist im mittleren Anteil nicht abgrenzbar, der rechte Herzrand bleibt scharf (Silhouettenzeichen – Lokalisation im Unterlappen). Keine Volumenminderung. Kein Pleuraerguss. Herz normal groß, Mediastinum mittelständig. Übrige Lunge frei.',
+    beurteilung: 'Pneumonie im rechten Unterlappen. Kein Erguss.\nEmpfehlung: radiologische Verlaufskontrolle nach 6–8 Wochen bzw. nach Therapie zum Ausschluss eines zugrunde liegenden Prozesses (Alter, ggf. Raucheranamnese).',
+    phr: ['„Flächige Transparenzminderung im rechten Unterfeld mit positivem Aerobronchogramm.“', '„Rechtes Zwerchfell nicht abgrenzbar, rechter Herzrand scharf (Silhouettenzeichen).“', '„Infiltrat“ ist umgangssprachlich – „Konsolidierung/Transparenzminderung“ beschreibt, „Pneumonie“ interpretiert.'],
     pit: ['Silhouettenzeichen nutzen: Mittellappen → rechter Herzrand unscharf; Lingula → linker Herzrand; Unterlappen → Zwerchfell.', 'Volumenminderung + Konsolidierung → an obstruierenden Tumor denken.'],
     rp: 'lobar pneumonia right upper lobe', ra: 'chest x-ray lung disease'
   });
