@@ -14,6 +14,7 @@
   let ST;
   try { ST = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { ST = null; }
   if (!ST || ST.v !== 1) ST = { v: 1, start: new Date().toISOString().slice(0, 10), res: {}, picks: {}, drafts: {}, hideTitles: true };
+  ST.set = Object.assign({ medfix: true, aiFix: true, orKey: '', orModels: 'nvidia/nemotron-3.5-super-vl:free, google/gemma-4-31b-it:free, nvidia/nemotron-3-ultra-550b-a55b:free' }, ST.set || {});
   let saveT;
   function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } }, 250); }
 
@@ -267,8 +268,24 @@
         return `<div><div class="row" style="justify-content:space-between"><b>${cat}</b><span class="small muted" style="font-variant-numeric:tabular-nums">${sc.length}/${cs.length} gelöst · Ø ${sc.length ? a + ' %' : '–'}</span></div><div style="height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:6px"><span style="display:block;height:100%;width:${a}%;background:${a >= 80 ? 'var(--good)' : a >= 55 ? 'var(--warn)' : 'var(--bad)'}"></span></div></div>`;
       }).join('')}</div></section>
       <section class="card"><h2>Verlauf</h2><div class="list" style="margin-top:8px">${hist.length ? hist.slice(0, 40).map(r => `<div class="item"><div class="grow"><button class="linkish" data-open="${r.id}"><b>${esc(BY[r.id] ? BY[r.id].title : r.id)}</b><div class="small muted">${new Date(r.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · ${Math.round(r.dur / 60)} min${r.day ? ' · Tag ' + r.day : ''}</div></button></div>${scorePill(r.s)}</div>`).join('') : '<p class="muted">Noch keine ausgewerteten Diktate. Starte mit Tag 1.</p>'}</div></section>
+      <section class="card stack"><h2>Diktat & KI</h2>
+        <label class="row small"><input type="checkbox" id="s-medfix" ${ST.set.medfix ? 'checked' : ''}> Fachwort-Korrektur beim Diktieren und vor dem Auswerten (offline, z. B. „hyper dense“ → „hyperdense“, „12 Millimeter“ → „12 mm“)</label>
+        <label class="row small"><input type="checkbox" id="s-aifix" ${ST.set.aiFix ? 'checked' : ''}> Vor dem Auswerten mit KI korrigieren (nur Sprache/Begriffe – keine inhaltlichen Ergänzungen)</label>
+        <div id="s-ai-note" class="small muted"></div>
+        <div class="stack" id="s-or" style="gap:8px">
+          <p class="small">Für die Handy-App: kostenlosen Schlüssel bei <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> erstellen und hier einfügen. Er wird nur auf diesem Gerät gespeichert. Genutzt werden ausschließlich kostenlose Modelle (Endung „:free“); fällt eins aus, wird automatisch das nächste versucht. Übertragen wird nur dein Diktattext.</p>
+          <input type="password" id="s-key" placeholder="OpenRouter-Schlüssel (sk-or-…)" value="${esc(ST.set.orKey)}" autocomplete="off">
+          <input type="text" id="s-models" value="${esc(ST.set.orModels)}" aria-label="Kostenlose Modelle (kommagetrennt)">
+          <div class="row"><button class="btn small" id="s-save">Speichern</button><button class="btn ghost small" id="s-test">Testen</button><span class="small muted" id="s-msg"></span></div>
+        </div>
+      </section>
       <section class="card stack"><h2>Zurücksetzen</h2><p class="small muted">Löscht Ergebnisse, Entwürfe und den Startzeitpunkt des Plans auf diesem Gerät.</p><div id="resetbox"><button class="btn danger" id="reset">Fortschritt zurücksetzen</button></div></section></div>`;
     bindOpen(app);
+    $('#s-medfix').onchange = e => { ST.set.medfix = e.target.checked; save(); };
+    $('#s-aifix').onchange = e => { ST.set.aiFix = e.target.checked; save(); };
+    getSampler().then(s => { if (s) { $('#s-ai-note').textContent = 'In dieser Version korrigiert Claude – kein Schlüssel nötig.'; $('#s-or').hidden = true; } });
+    $('#s-save').onclick = () => { ST.set.orKey = $('#s-key').value.trim(); ST.set.orModels = $('#s-models').value.trim() || ST.set.orModels; save(); $('#s-msg').textContent = 'Gespeichert'; };
+    $('#s-test').onclick = async () => { $('#s-save').click(); $('#s-msg').textContent = 'Teste …'; try { const f = await aiFix({ mod: 'CT', img: { reg: 'kopf' } }, 'befund hyper denser sichelförmiger rand saum rechts zwölf millimeter beurteilung akutes sub durales hämatom'); $('#s-msg').textContent = 'OK (' + f.by + '): ' + f.text.slice(0, 80); } catch (e) { $('#s-msg').textContent = 'Fehler: ' + (e.message || e.code || 'unbekannt'); } };
     $('#reset').onclick = () => { $('#resetbox').innerHTML = `<div class="confirm stack"><b>Wirklich alles löschen?</b><div class="row"><button class="btn danger" id="yes">Ja, löschen</button><button class="btn" id="no">Abbrechen</button></div></div>`; $('#no').onclick = vProg; $('#yes').onclick = () => { ST = { v: 1, start: new Date().toISOString().slice(0, 10), res: {}, picks: {}, drafts: {}, hideTitles: true }; save(); toast('Fortschritt gelöscht'); vProg(); }; };
   }
 
@@ -304,9 +321,11 @@
             <div class="dictbar">
               <button class="mic" id="mic" title="Diktieren" aria-label="Diktieren" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
               <button class="btn ghost small" id="skel">Gerüst einfügen</button>
+              <button class="btn ghost small" id="medfix" title="Fachbegriffe, Zahlen und Einheiten korrigieren">Fachbegriffe korrigieren</button>
               <span class="small muted" id="michint"></span>
             </div>
             <textarea id="dictat" placeholder="Diktiere oder tippe deinen Befund …&#10;&#10;Tipp: Sprachbefehle „Punkt“, „Komma“, „Doppelpunkt“, „neue Zeile“, „Absatz“ werden umgesetzt."></textarea>
+            <div id="fixbox"></div>
             <div class="row"><button class="btn primary" id="eval">Auswerten</button><button class="btn ghost" id="reveal">Lösung ansehen</button></div>
           </section>
           <div id="result"></div>
@@ -325,17 +344,134 @@
     ta.addEventListener('input', () => { ST.drafts[id] = ta.value; save(); wc(); });
     $('#skel').onclick = () => { const sk = `${c.mod} ${regName(c)}. Klinik: ${c.frage} Keine Voraufnahmen.\nBefund: \n\nBeurteilung: \n1. `; ta.value = ta.value ? ta.value + '\n' + sk : sk; ta.dispatchEvent(new Event('input')); ta.focus(); };
     setupDictation(ta);
-    $('#eval').onclick = () => {
-      const txt = ta.value.trim();
-      if (txt.split(/\s+/).length < 5) { toast('Diktiere zuerst einen Befund (mind. ein paar Sätze).'); return; }
+    const runEval = (txt, fixInfo) => {
       const r = evaluate(c, txt);
       const dur = Math.round((Date.now() - t0) / 1000);
       (ST.res[id] = ST.res[id] || []).push({ s: r.score, t: Date.now(), dur, day: CTX.day || null });
       save();
-      showResult(c, r, txt, { queue, qpos, day });
+      showResult(c, r, txt, { queue, qpos, day, fix: fixInfo });
+    };
+    $('#medfix').onclick = () => { const o = ta.value, n = medFix(o); if (n === o) { toast('Keine Fachbegriff-Korrekturen nötig.'); return; } ta.value = n; ta.dispatchEvent(new Event('input')); $('#fixbox').innerHTML = `<div class="ai small"><b>Fachbegriffe korrigiert</b> <button class="btn ghost small" id="undofix">Rückgängig</button><div class="diff" style="margin-top:6px">${wordDiff(o, n)}</div></div>`; $('#undofix').onclick = () => { ta.value = o; ta.dispatchEvent(new Event('input')); $('#fixbox').innerHTML = ''; }; };
+    $('#eval').onclick = async () => {
+      const orig = ta.value.trim();
+      if (orig.split(/\s+/).length < 5) { toast('Diktiere zuerst einen Befund (mind. ein paar Sätze).'); return; }
+      let txt = ST.set.medfix ? medFix(orig) : orig;
+      let fixInfo = txt !== orig ? { orig, by: 'Fachwort-Korrektur' } : null;
+      if (ST.set.aiFix && await aiAvailable()) {
+        const btn = $('#eval'); btn.disabled = true; btn.textContent = 'KI korrigiert …';
+        try { const f = await aiFix(c, txt); if (f.text && f.text.length > txt.length * 0.5) { fixInfo = { orig, by: f.by }; txt = f.text; } }
+        catch (e) { toast(e && e.code === 'nokey' ? 'KI-Korrektur: Kein OpenRouter-Schlüssel hinterlegt (Fortschritt → Diktat & KI).' : 'KI-Korrektur gerade nicht verfügbar – ausgewertet ohne KI.'); }
+        btn.disabled = false; btn.textContent = 'Auswerten';
+      }
+      if (fixInfo) { ta.value = txt; ST.drafts[id] = txt; save(); ta.dispatchEvent(new Event('input')); }
+      runEval(txt, fixInfo);
     };
     $('#reveal').onclick = () => showResult(c, null, ta.value.trim(), { queue, qpos, day });
   }
+
+  // ---------- Fachwort-Korrektur (offline) ----------
+  const LEX = (() => {
+    const m = new Map();
+    const add = w => { if (w.length < 5) return; const k = w.toLowerCase(); if (!m.has(k)) m.set(k, w); };
+    const extra = 'hyperdens hypodens isodens hyperintens hypointens isointens subdural epidural subarachnoidal intrazerebral intrakraniell intraparenchymal extraaxial intraaxial periventrikulär juxtakortikal infratentoriell supratentoriell Mittellinienverlagerung Mittellinie Seitenventrikel Vorderhorn Hinterhorn Temporalhorn Zisternen Sulci Kalotte Knochenfenster Weichteilfenster Lungenfenster Kontrastmittel KM-Anreicherung Enhancement Diffusionsrestriktion Raumforderung Konsolidierung Transparenzminderung Aerobronchogramm Pleuraerguss Pneumothorax Atelektase Infiltrat Rundherd Lymphknoten Lymphadenopathie Mediastinum mediastinal hilär Kardiomegalie Stauung Kerley-B-Linien Zwerchfell Recessus phrenicocostalis Pneumoperitoneum Aszites Fettgewebsimbibierung Wandverdickung Divertikulitis Appendizitis Cholezystitis Pankreatitis Ileus Kalibersprung Harnstau Konkrement Nierenbeckenkelchsystem Aneurysma Dissektion Dissektionsmembran Thrombus Embolie Lungenarterienembolie Hämatom Kontusion Fraktur Frakturlinie Dislokation disloziert undisloziert Fragment Fehlstellung Gelenkspalt Gelenkspaltverschmälerung Osteophyten Sklerosierung subchondral Knochenmarködem Bandscheibe Bandscheibenvorfall Protrusion Extrusion Sequester Spinalkanal Neuroforamen Rezessus Myelon Konus Wirbelkörper Deckplatte Grundplatte Hinterkante Meniskus Innenmeniskus Außenmeniskus Hinterhorn Kreuzband Supraspinatussehne Rotatorenmanschette Gelenkerguss Fettpolster Epiphysenfuge metaphysär diaphysär epiphysär Spätanreicherung transmural subendokardial subepikardial midmyokardial Myokard Perikard Perikarderguss Ventrikel Vorhof Ejektionsfraktion Beurteilung Voraufnahmen Voruntersuchung Fragestellung Empfehlung Verlaufskontrolle unauffällig regelrecht altersentsprechend Normalbefund Klassifikation Glioblastom Meningeom Metastasen Hydrozephalus Infarkt Ischämie Blutung Aspiration Emphysem Bronchiektasen Honigwabenmuster retikulär Milchglas'.split(' ');
+    extra.forEach(add);
+    (window.RT_CASES || []).forEach(c => { [c.befund, c.beurteilung, c.dx && c.dx.t, c.cls && c.cls.a].concat(c.find.map(f => f.t)).join(' ').split(/[^\p{L}\-]+/u).forEach(add); });
+    return m;
+  })();
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  const LEXKEYS = [...LEX.keys()];
+  function caseLike(src, w) { return /^\p{Lu}/u.test(src) && !/^\p{Lu}/u.test(w) ? w[0].toUpperCase() + w.slice(1) : w; }
+  const NUMW = { null: 0, eins: 1, ein: 1, eine: 1, einem: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100 };
+  function numWord(w) {
+    w = w.toLowerCase();
+    if (NUMW[w] != null) return NUMW[w];
+    const m = w.match(/^(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und(zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)$/);
+    return m ? NUMW[m[1] === 'ein' ? 'eins' : m[1]] + NUMW[m[2]] : null;
+  }
+  function medFix(t) {
+    t = t.replace(/\b([\p{L}]+)(?=\s+(?:Millimetern?|Zentimetern?|Millilitern?|mm|cm|ml|Prozent|Grad|Hounsfield)\b)/giu, (m, w) => { const n = numWord(w); return n == null ? m : String(n); });
+    t = t.replace(/(\d)\s*Komma\s*(\d)/gi, '$1,$2').replace(/(\d),\s+(\d)/g, '$1,$2')
+      .replace(/(\d)\s*(?:mal|x)\s*(\d)/gi, '$1 x $2')
+      .replace(/(\d)\s*Millimetern?\b/gi, '$1 mm').replace(/(\d)\s*Zentimetern?\b/gi, '$1 cm').replace(/(\d)\s*Millilitern?\b/gi, '$1 ml')
+      .replace(/(\d)\s*(?:Hounsfield[- ]?Einheiten|Hounsfield Units?)\b/gi, '$1 HE').replace(/(\d)\s*Prozent\b/gi, '$1 %').replace(/(\d)\s*Grad\b/g, '$1°');
+    const parts = t.split(/(\s+)/);
+    const out = [];
+    for (let i = 0; i < parts.length; i++) {
+      const w = parts[i];
+      if (!w || /^\s+$/.test(w)) { out.push(w); continue; }
+      const m = w.match(/^([^\p{L}]*)([\p{L}\-]+)([^\p{L}]*)$/u);
+      if (!m) { out.push(w); continue; }
+      // Zusammenziehen getrennt erkannter Komposita (2–3 Wörter)
+      let merged = false;
+      for (const n of [3, 2]) {
+        if (i + 2 * (n - 1) >= parts.length) continue;
+        const ws = []; let ok = true;
+        for (let k = 0; k < n; k++) { const p = parts[i + 2 * k]; const mm = p && p.match(/^([^\p{L}]*)([\p{L}\-]+)([^\p{L}]*)$/u); if (!mm || (k > 0 && mm[1]) || (k < n - 1 && mm[3]) || (k > 0 && !/^\s+$/.test(parts[i + 2 * k - 1]) )) { ok = false; break; } ws.push(mm); }
+        if (!ok) continue;
+        const joined = ws.map(x => x[2]).join('').toLowerCase();
+        if (joined.length >= 8 && LEX.has(joined)) { out.push(ws[0][1] + caseLike(ws[0][2], LEX.get(joined)) + ws[n - 1][3]); i += 2 * (n - 1); merged = true; break; }
+      }
+      if (merged) continue;
+      const core = m[2], low = core.toLowerCase();
+      if (core.length >= 7 && !LEX.has(low)) {
+        const max = core.length >= 11 ? 2 : 1;
+        let best = null, bd = max + 1, ties = 0;
+        for (const k of LEXKEYS) { if (k[0] !== low[0]) continue; const d = lev(low, k, max); if (d < bd) { bd = d; best = k; ties = 0; } else if (d === bd) ties++; }
+        if (best && bd <= max && !ties) { out.push(m[1] + caseLike(core, LEX.get(best)) + m[3]); continue; }
+      }
+      out.push(w);
+    }
+    return out.join('');
+  }
+  function wordDiff(a, b) {
+    const A = a.split(/(\s+)/), B = b.split(/(\s+)/);
+    const n = A.length, m = B.length;
+    if (n * m > 400000) return esc(b);
+    const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    let i = 0, j = 0, h = '';
+    while (i < n && j < m) {
+      if (A[i] === B[j]) { h += esc(B[j]); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { if (A[i].trim()) h += '<del>' + esc(A[i]) + '</del>'; i++; }
+      else { h += B[j].trim() ? '<ins>' + esc(B[j]) + '</ins>' : esc(B[j]); j++; }
+    }
+    while (i < n) { if (A[i].trim()) h += '<del>' + esc(A[i]) + '</del>'; i++; }
+    while (j < m) { h += B[j].trim() ? '<ins>' + esc(B[j]) + '</ins>' : esc(B[j]); j++; }
+    return h;
+  }
+
+  // ---------- KI-Korrektur des Diktats ----------
+  const FIX_PROMPT = (c, txt) => `Du bist Schreibkraft in einer deutschen Radiologie. Der folgende Befund wurde per Spracherkennung diktiert. Korrigiere NUR: Erkennungsfehler, falsch geschriebene oder zerrissene medizinische Fachbegriffe (zusammengeschrieben, z. B. „Frakturnachweis“), Grammatik, Satzzeichen und Groß-/Kleinschreibung. Schreibe Messwerte immer als Ziffern mit abgekürzter Einheit (12 mm, 3,5 x 2 cm, 15 ml, 60 HE). Das Wort „Befund:“ steht nur einmal als Abschnittsüberschrift. Gliedere in die Abschnitte "Befund:" und "Beurteilung:", falls der Diktierende das erkennbar so meint.
+STRENG VERBOTEN: Befunde, Diagnosen, Messwerte, Seitenangaben, Klassifikationen oder Empfehlungen hinzufügen, weglassen oder inhaltlich ändern. Wenn etwas inhaltlich falsch ist, lass es stehen. Antworte ausschließlich mit dem korrigierten Befundtext, ohne Kommentar.
+Untersuchung zur Orientierung: ${c.mod} ${regName(c)}.
+
+DIKTAT:
+${txt}`;
+  async function aiFix(c, txt) {
+    const s = await getSampler();
+    if (s) { const r = await s(FIX_PROMPT(c, txt), { modelTier: 'quick', cache: false }); return { text: (r.text || '').trim(), by: 'Claude' }; }
+    if (!ST.set.orKey) throw { code: 'nokey' };
+    const models = ST.set.orModels.split(',').map(x => x.trim()).filter(Boolean);
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ST.set.orKey, 'X-Title': 'Diktat-Trainer Radiologie' },
+      body: JSON.stringify({ models, messages: [{ role: 'user', content: FIX_PROMPT(c, txt) }], temperature: 0.1, max_tokens: 3000, reasoning: { enabled: false } })
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw { code: 'http', message: (j.error && j.error.message) || ('HTTP ' + res.status) };
+    const out = (((j.choices || [])[0] || {}).message || {}).content || '';
+    return { text: out.replace(/^```\w*\n?|```$/g, '').trim(), by: j.model || 'OpenRouter' };
+  }
+  function aiAvailable() { return getSampler().then(s => !!s || !!ST.set.orKey); }
 
   // ---------- Diktat ----------
   function spoken(s) {
@@ -343,6 +479,7 @@
   }
   function insertText(ta, s) {
     s = spoken(s);
+    if (ST.set.medfix) s = medFix(s);
     const v = ta.value, pos = ta.selectionStart != null && document.activeElement === ta ? ta.selectionStart : v.length;
     const before = v.slice(0, pos), after = v.slice(pos);
     const sep = before && !/[\s\n]$/.test(before) && !/^[.,:;]/.test(s) ? ' ' : '';
@@ -489,6 +626,7 @@
         ${c.cls ? `<div class="check"><span class="ic ${r.clsOk ? 'ok' : 'miss'}">${r.clsOk ? '✓' : '–'}</span><div class="small"><b>${esc(c.cls.n)}:</b> ${esc(c.cls.a)}</div></div>` : ''}
       </div></div>
       ${r.hints.length ? `<div><h3>Struktur & Formulierung</h3><div style="margin-top:6px">${r.hints.map(h => `<div class="check"><span class="ic ${h.t === 'bad' ? 'miss' : 'part'}">${h.t === 'bad' ? '!' : 'i'}</span><div class="small">${esc(h.m)}</div></div>`).join('')}</div></div>` : '<p class="small" style="color:var(--good)">Struktur sauber: Beurteilung abgesetzt, Vergleich, Maße und Seite angegeben.</p>'}
+      ${nav.fix ? `<details class="sec"><summary>Korrekturen am Diktat (${esc(nav.fix.by)})</summary><p class="small muted">Rot = entfernt, grün = eingefügt. Ausgewertet wurde der korrigierte Text.</p><div class="diff small" style="margin-top:6px">${wordDiff(nav.fix.orig, txt)}</div><button class="btn ghost small" id="restore" style="margin-top:8px">Original wiederherstellen</button></details>` : ''}
       <div id="aibox"></div>` : `<div><div class="eyebrow">Lösung</div><h2>${esc(c.title)}</h2></div>`}
       <details class="sec" open><summary>Musterbefund</summary><div class="model"><b>Befund:</b> ${esc(c.befund)}\n\n<b>Beurteilung:</b>\n${esc(c.beurteilung)}</div><button class="btn ghost small" id="cpmodel" style="margin-top:8px">Kopieren</button></details>
       ${c.cls ? `<details class="sec"><summary>Klassifikation: ${esc(c.cls.n)}</summary><p class="small"><b>${esc(c.cls.a)}</b></p><p class="small" style="margin-top:6px">${esc(c.cls.info)}</p></details>` : ''}
@@ -498,6 +636,7 @@
       <details class="sec"><summary>Echte Bilder & Weiterlesen</summary><div class="stack small"><a href="${rp}" target="_blank" rel="noopener">Radiopaedia: echte Fälle zu „${esc(c.rp)}“ ↗</a><a href="${rpa}" target="_blank" rel="noopener">Radiopaedia: Artikel ↗</a><a href="${ra}" target="_blank" rel="noopener">Radiology Assistant: „${esc(c.ra)}“ ↗</a></div></details>
       <div class="row">${next ? `<button class="btn primary" id="nextc">Nächster Fall (${nav.qpos + 2}/${nav.queue.length})</button>` : nav.day ? `<a class="btn primary" href="#tag-${nav.day.d}">Tag ${nav.day.d} abschließen</a>` : `<button class="btn primary" id="randnext">Nächster Zufallsfall</button>`}<button class="btn ghost" id="again">Neu diktieren</button></div>
     </section>`;
+    const rs = $('#restore'); if (rs) rs.onclick = () => { $('#dictat').value = nav.fix.orig; ST.drafts[c.id] = nav.fix.orig; save(); $('#dictat').dispatchEvent(new Event('input')); toast('Original wiederhergestellt'); };
     $('#cpmodel').onclick = e => copyText('Befund: ' + c.befund + '\n\nBeurteilung:\n' + c.beurteilung, e.target);
     const nx = $('#nextc'); if (nx) nx.onclick = () => { CTX.day = nav.day.d; go('fall-' + next); };
     const rn = $('#randnext'); if (rn) rn.onclick = () => { const n = randomCase(c.cat === 'MSK' ? 'MSK' : 'Alle', 'Alle', c.id); CTX.day = null; go('fall-' + n.id); };
