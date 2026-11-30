@@ -6,8 +6,8 @@
   const ed = (o) => Object.assign({ v: { t1: .22, t2: .7, pdfs: .9, t1km: .5 } }, o);
 
   L.push({
-    id: 'msk-radius', cat: 'MSK', mod: 'Röntgen', lvl: 1, ort: 'Beides', title: 'Distale Radiusfraktur (Colles)', side: 'rechts', measure: true, lesson: 'msk-l1',
-    klinik: '72-jährige Patientin, Sturz auf die ausgestreckte rechte Hand (Glatteis). Schwellung und „Bajonett“-Fehlstellung des Handgelenks.',
+    id: 'msk-radius', cat: 'MSK', mod: 'Röntgen', lvl: 1, ort: 'Beides', title: 'Distale Radiusfraktur (Colles)', side: 'links', measure: true, lesson: 'msk-l1',
+    klinik: '72-jährige Patientin, Sturz auf die ausgestreckte linke Hand (Glatteis). Schwellung und „Bajonett“-Fehlstellung des Handgelenks.',
     frage: 'Fraktur? Stellung?',
     img: {
       reg: 'xhand', series: ['xr'], views: ['dp', 'lat'],
@@ -27,8 +27,8 @@
     dx: { t: 'Dorsal abgekippte extraartikuläre distale Radiusfraktur (Colles-Typ) mit Abriss des Proc. styloideus ulnae', k: ['colles', 'radiusfraktur', 'extensionsfraktur', 'distale radiusfraktur'] },
     cls: { n: 'AO/OTA 2R3 (distaler Radius)', a: 'AO 2R3A2 (extraartikulär, einfach, dorsal abgekippt) + Ulnastyloid-Fraktur', k: ['ao', '23-a', '2r3', 'a2', 'frykman'], info: 'AO/OTA 2R3: A extraartikulär (A1 Ulna, A2 einfach, A3 mehrfragmentär), B partiell artikulär (B1 radiale Styloid, B2 dorsale Kante = Barton, B3 palmare Kante = reversed Barton), C vollständig artikulär. Normwerte: radiale Inklination ca. 22°, Palmarneigung ca. 11°, radiale Länge ca. 11 mm, Ulnavarianz neutral. Instabilitätszeichen: dorsale Abkippung >20°, dorsale Trümmerzone, Verkürzung >3–5 mm, intraartikuläre Stufe >2 mm, Alter >60. Eponyme: Colles = Extensionsfraktur, Smith = Flexionsfraktur.' },
     ddx: ['Smith-Fraktur (palmare Abkippung)', 'Barton-Fraktur (Kantenfraktur mit Luxation)', 'Skaphoidfraktur (kann gleichzeitig vorliegen!)'],
-    befund: 'Handgelenk rechts in 2 Ebenen. Keine Voraufnahmen. Quer verlaufende, extraartikuläre Fraktur der distalen Radiusmetaphyse ca. 2,5 cm proximal der Gelenkfläche mit dorsaler Abkippung des distalen Fragments (Palmarneigung −20°, Norm +11°) und Verkürzung mit Ulna-Plus-Variante von ca. 3 mm. Radiale Inklination auf 15° vermindert. Begleitende Fraktur der Spitze des Proc. styloideus ulnae. Radiokarpalgelenk ohne Stufe. Karpus regelrecht artikulierend, insbesondere Skaphoid ohne Frakturnachweis. Weichteilschwellung dorsal.',
-    beurteilung: 'Dorsal abgekippte (−20°), verkürzte extraartikuläre distale Radiusfraktur rechts (Colles-Typ, AO 2R3A2) mit Abriss des Proc. styloideus ulnae. Instabilitätskriterien (Abkippung >20°, Alter) erfüllt.',
+    befund: 'Handgelenk links in 2 Ebenen. Keine Voraufnahmen. Quer verlaufende, extraartikuläre Fraktur der distalen Radiusmetaphyse ca. 2,5 cm proximal der Gelenkfläche mit dorsaler Abkippung des distalen Fragments (Palmarneigung −20°, Norm +11°) und Verkürzung mit Ulna-Plus-Variante von ca. 3 mm. Radiale Inklination auf 15° vermindert. Begleitende Fraktur der Spitze des Proc. styloideus ulnae. Radiokarpalgelenk ohne Stufe. Karpus regelrecht artikulierend, insbesondere Skaphoid ohne Frakturnachweis. Weichteilschwellung dorsal.',
+    beurteilung: 'Dorsal abgekippte (−20°), verkürzte extraartikuläre distale Radiusfraktur links (Colles-Typ, AO 2R3A2) mit Abriss des Proc. styloideus ulnae. Instabilitätskriterien (Abkippung >20°, Alter) erfüllt.',
     phr: ['„Quer verlaufende, extraartikuläre Fraktur der distalen Radiusmetaphyse.“', '„Dorsale Abkippung des distalen Fragments, Palmarneigung −20° (Norm +11°).“', 'Fraktur-Schema: Knochen – Lokalisation – Verlauf – Gelenkbeteiligung – Dislokation (ad axim, ad latus, ad longitudinem, ad peripheriam) – Begleitverletzungen.'],
     pit: ['Skaphoid und DRUG (distales Radioulnargelenk) immer mitbeurteilen.', 'Gelenkbeteiligung im Röntgen oft unterschätzt → CT bei OP-Planung.'],
     rp: 'colles fracture', ra: 'wrist fractures'

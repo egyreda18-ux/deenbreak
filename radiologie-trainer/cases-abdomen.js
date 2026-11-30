@@ -316,7 +316,7 @@
   });
 
   L.push({
-    id: 'abd-urolith', cat: 'Abdomen', mod: 'CT', lvl: 1, ort: 'Beides', title: 'Harnleiterstein links mit Harnstau', side: 'links', measure: true,
+    id: 'abd-urolith', cat: 'Abdomen', mod: 'CT', lvl: 1, ort: 'Beides', title: 'Prävesikaler Harnleiterstein links mit Harnstau', side: 'links', measure: true,
     klinik: '38-jähriger Patient, kolikartige Flankenschmerzen links mit Ausstrahlung in die Leiste seit 6 h, Mikrohämaturie. Low-dose-CT ohne KM.',
     frage: 'Urolithiasis? Steingröße und Lage? Harnstau?',
     img: {
@@ -327,19 +327,19 @@
         E(.25, .35, .016, .015, 'bone', { v: { ct: 950 }, z: [.86, .9], flat: true, e: .3 })]
     },
     find: [
-      { t: 'Konkrement im proximalen Harnleiter links (ca. 6 mm)', w: 3, crit: true, k: ['konkrement', 'stein', 'ureterolith', 'urolith', 'harnleiterstein'] },
+      { t: 'Konkrement im distalen (prävesikalen) Harnleiter links (ca. 6 mm)', w: 3, crit: true, k: ['konkrement', 'stein', 'ureterolith', 'urolith', 'harnleiterstein'] },
       { t: 'Steingröße in mm', w: 2, k: ['mm'] },
       { t: 'Harnstau links (erweitertes Nierenbecken/-kelche, Ureter proximal erweitert)', w: 3, crit: true, k: ['harnstau', 'hydronephros', 'ektasie', 'dilatat', 'erweitert', 'aufstau'] },
       { t: 'Perirenale Fettgewebsimbibierung', w: 1, k: ['perirenal', 'imbibier', 'stranding'] },
       { t: 'Keine Fornixruptur / kein Urinom', w: 1, neg: true, k: ['fornix', 'urinom'] },
       { t: 'Dichte (HE) / weitere Konkremente', w: 1, k: ['he', 'hu', 'dichte', 'weitere'] }
     ],
-    dx: { t: 'Obstruktive Ureterolithiasis links (proximaler Harnleiter) mit Harnstau', k: ['urolithiasis', 'ureterolithiasis', 'harnleiterstein', 'nephrolithiasis', 'steinleiden'] },
+    dx: { t: 'Obstruktive Ureterolithiasis links (prävesikaler Harnleiter) mit Harnstau', k: ['urolithiasis', 'ureterolithiasis', 'harnleiterstein', 'nephrolithiasis', 'steinleiden'] },
     cls: { n: 'Harnstau-Grad / Spontanabgang', a: 'Harnstau Grad II; 6 mm: Spontanabgangswahrscheinlichkeit mäßig (≤5 mm hoch)', k: ['grad', 'spontanabgang', 'abgang'], info: 'Harnstau (sonographisch, DEGUM): I Nierenbecken erweitert; II + Kelche erweitert, Papillen erhalten; III + Papillen abgeflacht; IV + Parenchymverschmälerung. Spontanabgang: ≤5 mm ca. 70–90 %, 5–10 mm deutlich geringer; distale Steine gehen leichter ab. Lage: Nierenbecken, pyeloureteraler Übergang, proximal/mittel/distal (prävesikal), Ostium.' },
     ddx: ['Phlebolith (zentral hell mit Ring, „comet tail“, außerhalb des Ureters)', 'Pyelonephritis', 'Gefäßverkalkung'],
     befund: 'Low-dose-CT Abdomen/Becken nativ. Im proximalen linken Harnleiter auf Höhe LWK 3 Konkrement von 6 x 5 mm (ca. 950 HE). Proximal davon Ektasie des Harnleiters sowie Erweiterung des Nierenbeckenkelchsystems links (Harnstau Grad II). Perirenale Fettgewebsimbibierung links. Keine Fornixruptur, kein Urinom. Rechte Niere ohne Konkremente oder Harnstau. Harnblase unauffällig. Appendix regelrecht.',
-    beurteilung: 'Obstruktive Ureterolithiasis links: 6 mm Konkrement im proximalen Harnleiter (Höhe LWK 3) mit Harnstau Grad II. Keine Fornixruptur.',
-    phr: ['„Konkrement von 6 x 5 mm im proximalen linken Harnleiter auf Höhe LWK 3.“', '„Harnstau Grad II links.“', 'Größe (in 2 Ebenen), Lage, Dichte, Harnstau, weitere Konkremente immer angeben.'],
+    beurteilung: 'Obstruktive Ureterolithiasis links: 6 mm Konkrement im prävesikalen Harnleiter mit Harnstau Grad II. Keine Fornixruptur.',
+    phr: ['„Konkrement von 6 x 5 mm im distalen, prävesikalen linken Harnleiter.“', '„Harnstau Grad II links.“', 'Größe (in 2 Ebenen), Lage, Dichte, Harnstau, weitere Konkremente immer angeben.'],
     pit: ['Phlebolithen im Becken mit distalen Uretersteinen verwechseln – Ureter kontinuierlich verfolgen („soft tissue rim sign“).', 'Bei Fieber + Harnstau → Notfall (infizierte Harnstauungsniere).'],
     rp: 'ureteric calculus hydronephrosis', ra: 'urinary tract stone'
   });
