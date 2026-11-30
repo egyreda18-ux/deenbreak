@@ -445,7 +445,7 @@
   });
 
   L.push({
-    id: 'msk-spondylodiszitis', cat: 'MSK', mod: 'MRT', lvl: 3, ort: 'Klinik', title: 'Spondylodiszitis L2/3 mit Psoasabszess', measure: true, lesson: 'msk-l7',
+    id: 'msk-spondylodiszitis', cat: 'MSK', mod: 'MRT', lvl: 3, ort: 'Klinik', title: 'Spondylodiszitis L4/5 mit Psoasabszess', measure: true, lesson: 'msk-l7',
     klinik: '69-jähriger Diabetiker, seit 3 Wochen zunehmende Rückenschmerzen, Fieber bis 38,8 °C, CRP 140 mg/l. Vor 6 Wochen Harnwegsinfekt (E. coli).',
     frage: 'Spondylodiszitis? Abszess?',
     img: {
@@ -457,18 +457,18 @@
         E(.12, -.2, .025, .12, 'fluid', { v: { t1km: .85, t2: .85 }, z: [.35, .65], e: .4 })]
     },
     find: [
-      { t: 'Flüssigkeitsäquivalentes Signal/KM-Anreicherung der Bandscheibe L2/3', w: 3, crit: true, k: ['l2/3', 'l2/l3', 'bandscheibe', 'diszitis', 'diskus'] },
-      { t: 'Knochenmarködem und KM-Anreicherung beider angrenzender Wirbelkörper', w: 3, k: ['oedem', 'ödem', 'wirbelkoerper', 'wirbelkörper', 'lwk 2', 'lwk 3', 'beide'] },
+      { t: 'Flüssigkeitsäquivalentes Signal/KM-Anreicherung der Bandscheibe L4/5', w: 3, crit: true, k: ['l4/5', 'l4/l5', 'bandscheibe', 'diszitis', 'diskus'] },
+      { t: 'Knochenmarködem und KM-Anreicherung beider angrenzender Wirbelkörper', w: 3, k: ['oedem', 'ödem', 'wirbelkoerper', 'wirbelkörper', 'lwk 4', 'lwk 5', 'beide'] },
       { t: 'Endplattenerosionen', w: 2, k: ['endplatte', 'deckplatte', 'grundplatte', 'erosion', 'destruktion', 'unscharf'] },
       { t: 'Abszess im M. psoas (rechts)', w: 2, k: ['psoas', 'abszess', 'paravertebral'] },
       { t: 'Epidurale Beteiligung (Phlegmone/Abszess) beurteilt', w: 2, k: ['epidural', 'spinalkanal'] }
     ],
-    dx: { t: 'Spondylodiszitis L2/3 mit Psoasabszess rechts und epiduraler Phlegmone', k: ['spondylodiszitis', 'spondylodiscitis', 'diszitis', 'spondylitis'] },
+    dx: { t: 'Spondylodiszitis L4/5 mit Psoasabszess rechts und epiduraler Phlegmone', k: ['spondylodiszitis', 'spondylodiscitis', 'diszitis', 'spondylitis'] },
     cls: { n: 'Pola-Klassifikation (Schweregrad)', a: 'Pola Typ C (Spondylodiszitis mit epiduraler/paravertebraler Abszedierung)', k: ['pola', 'abszedier', 'psoasabszess', 'abszess'], info: 'Pola (2017): A nicht destruierend ohne Abszess/Neuro (A.1–A.4), B destruktiv/instabil, C mit epiduralem Abszess/neurologischem Defizit. Diagnostik: MRT mit KM (Sensitivität >90 %), Erregernachweis (Blutkulturen, CT-gesteuerte Biopsie), Echokardiographie (Endokarditis?). Frühzeichen: Verlust der Endplattenkontur in T1, Bandscheibe T2/STIR-hyperintens.' },
     ddx: ['Erosive Osteochondrose Modic 1 (Bandscheibe T2-dunkel, Endplatten glatt, kein Abszess)', 'Tuberkulöse Spondylitis (Bandscheibe lange erhalten, große Abszesse, Mehretagen)', 'Metastase (Bandscheibe ausgespart)'],
-    befund: 'MRT LWS nativ und nach KM. Bandscheibe L2/3 höhengemindert mit flüssigkeitsäquivalentem T2/STIR-Signal und KM-Anreicherung. Ausgedehntes, T1-hypointenses, STIR-hyperintenses Knochenmarködem mit KM-Anreicherung in LWK 2 und LWK 3, unscharfe erodierte Grund- und Deckplatten. Paravertebrale Weichteilinfiltration mit randständig anreichernder Flüssigkeitskollektion im rechten M. psoas (ca. 3 x 2 x 6 cm, Abszess). Epidurale Phlegmone ventral auf Höhe L2/3 mit geringer Einengung des Duralsacks, kein abgekapselter epiduraler Abszess. Conus regelrecht.',
-    beurteilung: 'Spondylodiszitis L2/3 mit Endplattendestruktion, Psoasabszess rechts (6 cm) und ventraler epiduraler Phlegmone.\nEmpfehlung: Erregersicherung (Blutkulturen, CT-gesteuerte Punktion des Psoasabszesses), Echokardiographie; Befund telefonisch übermittelt.',
-    phr: ['„Flüssigkeitsäquivalentes Signal und KM-Anreicherung der Bandscheibe L2/3 mit Ödem beider angrenzender Wirbelkörper.“', '„Randständig anreichernde Flüssigkeitskollektion im M. psoas, vereinbar mit Abszess.“', 'Epiduralraum und Myelon/Conus immer explizit kommentieren.'],
+    befund: 'MRT LWS nativ und nach KM. Bandscheibe L4/5 höhengemindert mit flüssigkeitsäquivalentem T2/STIR-Signal und KM-Anreicherung. Ausgedehntes, T1-hypointenses, STIR-hyperintenses Knochenmarködem mit KM-Anreicherung in LWK 4 und LWK 5, unscharfe erodierte Grund- und Deckplatten. Paravertebrale Weichteilinfiltration mit randständig anreichernder Flüssigkeitskollektion im rechten M. psoas (ca. 3 x 2 x 6 cm, Abszess). Epidurale Phlegmone ventral auf Höhe L4/5 mit geringer Einengung des Duralsacks, kein abgekapselter epiduraler Abszess. Conus regelrecht.',
+    beurteilung: 'Spondylodiszitis L4/5 mit Endplattendestruktion, Psoasabszess rechts (6 cm) und ventraler epiduraler Phlegmone.\nEmpfehlung: Erregersicherung (Blutkulturen, CT-gesteuerte Punktion des Psoasabszesses), Echokardiographie; Befund telefonisch übermittelt.',
+    phr: ['„Flüssigkeitsäquivalentes Signal und KM-Anreicherung der Bandscheibe L4/5 mit Ödem beider angrenzender Wirbelkörper.“', '„Randständig anreichernde Flüssigkeitskollektion im M. psoas, vereinbar mit Abszess.“', 'Epiduralraum und Myelon/Conus immer explizit kommentieren.'],
     pit: ['Modic 1 vs. Spondylodiszitis: Bandscheibensignal und Abszesse entscheiden.', 'Ohne KM wird die epidurale Ausdehnung unterschätzt.'],
     rp: 'spondylodiscitis psoas abscess', ra: 'spine infection'
   });
