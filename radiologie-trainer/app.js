@@ -74,7 +74,7 @@
   function regName(c) { const r = c.img.reg; return ({ kopf: 'Kopf', thorax: 'Thorax', abdomen: 'Abdomen', becken: 'Becken', lws: 'LWS', knie: 'Knie', schulter: 'Schulter', xthorax: 'Thorax', xhand: 'Handgelenk', xosg: 'OSG', xbecken: 'Becken/Hüfte', xknie: 'Knie', xellenbogen: 'Ellenbogen', xschulter: 'Schulter', xabdomen: 'Abdomen', herzsax: 'Herz (Kurzachse)', koro: 'Koronarien' })[r] || r; }
   function caseRow(c, dayD) {
     const b = best(c.id);
-    return `<div class="item"><div class="grow"><button class="linkish" data-open="${c.id}" ${dayD ? `data-day="${dayD}"` : ''}><div style="font-weight:600">${caseLabel(c)}</div><div class="row small muted" style="gap:6px;margin-top:3px"><span class="tag${c.cat === 'MSK' ? ' msk' : c.cat === 'Kardio' ? ' kar' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik + Praxis' : c.ort)}</span><span class="tag">Stufe ${c.lvl}</span>${REAL.has(c.id) ? '<span class="tag" style="border-color:var(--good);color:var(--good)">echte Bilder</span>' : ''}</div></button></div>${scorePill(b)}</div>`;
+    return `<div class="item"><div class="grow"><button class="linkish" data-open="${c.id}" ${dayD ? `data-day="${dayD}"` : ''}><div style="font-weight:600">${caseLabel(c)}</div><div class="row small muted" style="gap:6px;margin-top:3px"><span class="tag${c.cat === 'MSK' ? ' msk' : c.cat === 'Kardio' ? ' kar' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik + Praxis' : c.ort)}</span><span class="tag">Stufe ${c.lvl}</span>${REAL.has(c.id) || (c.real && c.real.length) ? '<span class="tag" style="border-color:var(--good);color:var(--good)">echte Bilder</span>' : ''}</div></button></div>${scorePill(b)}</div>`;
   }
   function bindOpen(root) { root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { CTX.day = b.dataset.day ? +b.dataset.day : null; go('fall-' + b.dataset.open); })); }
   const CTX = { day: null };
@@ -632,7 +632,7 @@ ${txt}`;
       root.querySelector('#slv').textContent = `${cur + 1} / ${total}`;
     }
     function setIdx(i) {
-      if (st.own) { st.ownIdx = Math.max(0, Math.min(st.own.length - 1, i)); }
+      if (st.own) { st.ownIdx = Math.max(0, Math.min(st.own.length - 1, i)); if (st.onIdx) st.onIdx(); }
       else { st.idx = Math.max(0, Math.min(n - 1, i)); st.meas = null; }
       draw(); prefetch();
     }
@@ -670,24 +670,32 @@ ${txt}`;
     function note() {
       const n = root.querySelector('#vnote');
       const links = `<a href="https://radiopaedia.org/search?lang=us&scope=cases&q=${rpq}" target="_blank" rel="noopener">Radiopaedia-Fälle ↗</a> · <a href="https://duckduckgo.com/?q=${encodeURIComponent('site:radiologyassistant.nl ' + c.ra)}" target="_blank" rel="noopener">Radiology Assistant ↗</a>`;
+      const cr = bundled && st.own && c.real ? c.real[st.ownIdx] : null;
+      if (cr) { n.innerHTML = `<b style="color:#f2d675">Echtes Bild ${st.ownIdx + 1}/${c.real.length}</b>${cr.cap ? ' – ' + esc(cr.cap) : ''}<br>Quelle: ${esc(cr.credit || '')}, ${esc(cr.lic || '')} – <a href="${esc(cr.url)}" target="_blank" rel="noopener">Bildseite ↗</a>. Mehr Fälle: ${links}`; root.querySelector('#realtoggle').hidden = false; root.querySelector('#realdel').hidden = true; root.querySelector('#realtoggle').textContent = st.own ? 'Simulation zeigen' : 'Echte Bilder zeigen'; root.querySelector('#ownlbl').firstChild.textContent = 'Eigene Bilder ergänzen'; return; }
       n.innerHTML = realImgs ? `Echte Bilder (${realImgs.length}), auf diesem Gerät gespeichert. Quelle beim Speichern notieren (Radiopaedia: CC BY-NC-SA, nur privat). Weitere: ${links}` : `<b style="color:#f2d675">Noch keine echten Bilder für diesen Fall.</b> So geht's: ${links} öffnen → passenden Fall wählen → Bilder der Serie speichern (Bildschirmfotos genügen, in Reihenfolge benennen) → „Echte Bilder hinzufügen“. Sie bleiben dann für diesen Fall gespeichert. Bis dahin: schematische Simulation.`;
       root.querySelector('#realtoggle').hidden = !realImgs; root.querySelector('#realdel').hidden = !realImgs;
       root.querySelector('#realtoggle').textContent = st.own ? 'Simulation zeigen' : 'Echte Bilder zeigen';
       root.querySelector('#ownlbl').firstChild.textContent = realImgs ? 'Bilder ersetzen' : 'Echte Bilder hinzufügen';
     }
     const toImgs = blobs => Promise.all(blobs.map(b => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = URL.createObjectURL(b); }))).then(a => a.filter(Boolean));
-    function showReal(ims) { realImgs = ims.length ? ims : null; st.own = realImgs; st.ownIdx = 0; st.meas = null; drawWpre(); draw(); note(); }
+    let bundled = false;
+    function showReal(ims, isBundled) { bundled = !!isBundled; realImgs = ims.length ? ims : null; st.own = realImgs; st.ownIdx = 0; st.meas = null; drawWpre(); draw(); note(); }
+    function loadBundled() {
+      if (!c.real || !c.real.length) { note(); return; }
+      Promise.all(c.real.map(r => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = r.src; }))).then(a => { const ok = a.filter(Boolean); if (ok.length) showReal(ok, true); else note(); });
+    }
+    st.onIdx = () => { if (bundled && st.own) note(); };
     root.querySelector('#realtoggle').onclick = () => { st.own = st.own ? null : realImgs; st.ownIdx = 0; st.meas = null; drawWpre(); draw(); note(); };
     root.querySelector('#realdel').onclick = e => {
       const b = e.currentTarget;
       if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Wirklich entfernen?'; setTimeout(() => { if (document.body.contains(b)) { b.dataset.confirm = ''; b.textContent = 'Echte Bilder entfernen'; } }, 4000); return; }
       IDB.del(c.id).then(() => { REAL.delete(c.id); st.own = null; realImgs = null; drawWpre(); draw(); note(); toast('Echte Bilder entfernt'); });
     };
-    IDB.get(c.id).then(rec => { if (rec && rec.blobs && rec.blobs.length) toImgs(rec.blobs).then(showReal); else note(); });
+    IDB.get(c.id).then(rec => { if (rec && rec.blobs && rec.blobs.length) toImgs(rec.blobs).then(i => showReal(i, false)); else loadBundled(); });
     root.querySelector('#own').addEventListener('change', e => {
       const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
       if (!files.length) return;
-      toImgs(files).then(ims => { if (!ims.length) { toast('Keine lesbaren Bilder.'); return; } showReal(ims); IDB.set(c.id, { blobs: files, t: Date.now() }).then(() => { REAL.add(c.id); toast(ims.length + ' echte Bild(er) für diesen Fall gespeichert'); }); e.target.value = ''; });
+      toImgs(files).then(ims => { if (!ims.length) { toast('Keine lesbaren Bilder.'); return; } showReal(ims, false); IDB.set(c.id, { blobs: files, t: Date.now() }).then(() => { REAL.add(c.id); toast(ims.length + ' echte Bild(er) für diesen Fall gespeichert'); }); e.target.value = ''; });
     });
     drawWpre(); draw(); prefetch();
     return { destroy() { clearTimeout(pf); cache.clear(); } };

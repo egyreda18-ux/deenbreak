@@ -26,8 +26,8 @@
   });
 
   L.push({
-    id: 'neuro-mca', cat: 'Neuro', mod: 'CT', lvl: 2, ort: 'Klinik', title: 'Akuter Mediainfarkt links', side: 'links',
-    klinik: '74-jähriger Patient, vor 90 Minuten mit Aphasie und Hemiparese rechts aufgefunden (Last seen well 08:15 Uhr). NIHSS 16. Vorhofflimmern, keine Antikoagulation.',
+    id: 'neuro-mca', cat: 'Neuro', mod: 'CT', lvl: 2, ort: 'Klinik', title: 'Akuter Mediainfarkt rechts', side: 'rechts',
+    klinik: '74-jähriger Patient, vor 90 Minuten mit Neglect nach links, Blickwendung nach rechts und Hemiparese links aufgefunden (Last seen well 08:15 Uhr). NIHSS 16. Vorhofflimmern, keine Antikoagulation.',
     frage: 'Blutung? Frühe Ischämiezeichen? Lyse/Thrombektomie?',
     img: {
       reg: 'kopf', series: ['ct'], n: 22, win: 'hirn',
@@ -39,19 +39,19 @@
       ]
     },
     find: [
-      { t: 'Hyperdenses Mediazeichen links (M1)', w: 3, crit: true, k: ['hyperdens', 'dense media', 'mediazeichen', 'dense mca', 'hyperdense mca', 'thrombus', 'm1'] },
+      { t: 'Hyperdenses Mediazeichen rechts (M1)', w: 3, crit: true, k: ['hyperdens', 'dense media', 'mediazeichen', 'dense mca', 'hyperdense mca', 'thrombus', 'm1'] },
       { t: 'Frühe Ischämiezeichen: Verlust der Mark-Rinden-Grenze / Inselzeichen', w: 3, k: ['insel', 'mark-rinden', 'markrinden', 'mark rinden', 'grau-weiss', 'grau weiss', 'insular ribbon', 'verstrichen', 'demarkier', 'hypodens', 'dichteminderung'] },
-      { t: 'Linsenkern betroffen (verwaschen)', w: 1, k: ['linsenkern', 'nucleus lentiformis', 'putamen', 'stammganglien', 'basalganglien'] },
+      { t: 'Linsenkern/Insel betroffen (verwaschen)', w: 1, k: ['linsenkern', 'nucleus lentiformis', 'putamen', 'stammganglien', 'basalganglien'] },
       { t: 'Keine intrakranielle Blutung', w: 3, neg: true, crit: true, k: ['blutung', 'haemorrhag', 'hämorrhag', 'einblutung'] },
       { t: 'ASPECTS angegeben', w: 2, k: ['aspects'] },
       { t: 'Empfehlung CT-Angiographie / Perfusion bzw. Thrombektomie-Abklärung', w: 1, k: ['cta', 'ct-angio', 'ct angio', 'angiographie', 'perfusion', 'thrombektomie', 'neurointervention'] }
     ],
-    dx: { t: 'Akuter ischämischer Territorialinfarkt der A. cerebri media links bei M1-Verschluss', k: ['mediainfarkt', 'media-infarkt', 'territorialinfarkt', 'ischaemi', 'ischämi', 'infarkt'] },
+    dx: { t: 'Akuter ischämischer Territorialinfarkt der A. cerebri media rechts bei M1-Verschluss', k: ['mediainfarkt', 'media-infarkt', 'territorialinfarkt', 'ischaemi', 'ischämi', 'infarkt'] },
     cls: { n: 'ASPECTS', a: 'ASPECTS 6 (Abzug: Insel, Linsenkern, M2, M5)', k: ['aspects'], info: 'Alberta Stroke Program Early CT Score: 10 Punkte; je 1 Punkt Abzug pro Region mit frühen Ischämiezeichen – C (Caudatus), L (Linsenkern), IC (Capsula interna), I (Inselrinde), M1–M3 (Ganglienebene), M4–M6 (supraganglionär). Werte ≥6 klassisch günstig für Thrombektomie; neuere Studien zeigen Nutzen auch bei großem Infarktkern (ASPECTS 3–5).' },
     ddx: ['Hirntumor mit Ödem (keine Gefäß-Territorialbegrenzung, kein akuter Beginn)', 'Enzephalitis (Temporallappen, oft bilateral)', 'Todd-Parese nach Krampfanfall'],
-    befund: 'Keine Voraufnahmen. Hyperdense Darstellung der A. cerebri media links im M1-Segment, vereinbar mit intraluminalem Thrombus („hyperdense media sign“). Verlust der Abgrenzbarkeit der Inselrinde links („loss of insular ribbon“) sowie verwaschene Kontur des Nucleus lentiformis links. Beginnende Dichteminderung mit Verstreichen der Mark-Rinden-Grenze frontotemporal links (Regionen M2 und M5). Keine intrakranielle Blutung. Keine relevante Raumforderung, Mittellinienstrukturen mittelständig. Innere Liquorräume normal weit.',
-    beurteilung: '1. Frühe Ischämiezeichen im Stromgebiet der A. cerebri media links, ASPECTS 6, bei hyperdensem Mediazeichen links (V.a. M1-Verschluss).\n2. Kein Nachweis einer intrakraniellen Blutung.\nEmpfehlung: umgehende CT-Angiographie (Verifizierung LVO) und ggf. CT-Perfusion; Befund telefonisch an Stroke-Unit/Neurologie übermittelt.',
-    phr: ['„Hyperdense Darstellung der A. cerebri media links (hyperdense media sign).“', '„Verlust der Abgrenzbarkeit der Inselrinde (loss of insular ribbon).“', '„Kein Nachweis einer intrakraniellen Blutung“ – immer als ersten Satz der Beurteilung im Lysekontext.', 'ASPECTS mit den betroffenen Regionen nennen, nicht nur die Zahl.', 'Kritischen Befund telefonisch mitteilen und dokumentieren.'],
+    befund: 'Keine Voraufnahmen. Hyperdense Darstellung der A. cerebri media rechts im M1-Segment, vereinbar mit intraluminalem Thrombus („hyperdense media sign“). Verlust der Abgrenzbarkeit der Inselrinde rechts („loss of insular ribbon“) sowie verwaschene Kontur des Nucleus lentiformis rechts. Beginnende Dichteminderung mit Verstreichen der Mark-Rinden-Grenze frontotemporal rechts (Regionen M2 und M5). Keine intrakranielle Blutung. Keine relevante Raumforderung, Mittellinienstrukturen mittelständig. Innere Liquorräume normal weit.',
+    beurteilung: '1. Frühe Ischämiezeichen im Stromgebiet der A. cerebri media rechts, ASPECTS 6, bei hyperdensem Mediazeichen rechts (V.a. M1-Verschluss).\n2. Kein Nachweis einer intrakraniellen Blutung.\nEmpfehlung: umgehende CT-Angiographie (Verifizierung LVO) und ggf. CT-Perfusion; Befund telefonisch an Stroke-Unit/Neurologie übermittelt.',
+    phr: ['„Hyperdense Darstellung der A. cerebri media rechts (hyperdense media sign).“', '„Verlust der Abgrenzbarkeit der Inselrinde (loss of insular ribbon).“', '„Kein Nachweis einer intrakraniellen Blutung“ – immer als ersten Satz der Beurteilung im Lysekontext.', 'ASPECTS mit den betroffenen Regionen nennen, nicht nur die Zahl.', 'Kritischen Befund telefonisch mitteilen und dokumentieren.'],
     pit: ['Fenster eng einstellen (W 30–40 / L 35) – frühe Ischämiezeichen sind subtil.', 'Hyperdense Arterie kann auch bei hohem Hämatokrit oder Verkalkung beidseits auftreten – Seitenvergleich!', 'Keine Zeit mit Nebenbefunden verlieren: Time is brain.'],
     rp: 'mca infarct hyperdense', ra: 'stroke ASPECTS'
   });
@@ -142,8 +142,8 @@
   });
 
   L.push({
-    id: 'neuro-ich', cat: 'Neuro', mod: 'CT', lvl: 1, ort: 'Klinik', title: 'Hypertensive Stammganglienblutung rechts', side: 'rechts', measure: true,
-    klinik: '67-jähriger Patient mit bekannter schlecht eingestellter arterieller Hypertonie (RR 220/120 mmHg), akute Hemiparese links, Kopfschmerz. Kein Antikoagulans.',
+    id: 'neuro-ich', cat: 'Neuro', mod: 'CT', lvl: 1, ort: 'Klinik', title: 'Hypertensive Stammganglienblutung links', side: 'links', measure: true,
+    klinik: '67-jähriger Patient mit bekannter schlecht eingestellter arterieller Hypertonie (RR 220/120 mmHg), akute Hemiparese rechts und Aphasie, Kopfschmerz. Kein Antikoagulans.',
     frage: 'Blutung? Ischämie?',
     img: {
       reg: 'kopf', series: ['ct'], n: 22, win: 'hirn', opt: { shift: .025 },
@@ -151,18 +151,18 @@
         E(-.24, -.02, .12, .16, 'blood', { v: { ct: 70 }, z: [.38, .58], e: .2 })]
     },
     find: [
-      { t: 'Hyperdenses intraparenchymales Hämatom Stammganglien/Putamen rechts', w: 3, crit: true, k: ['putamen', 'stammganglien', 'basalganglien', 'linsenkern', 'intrazerebral', 'intraparenchym', 'haematom', 'hämatom', 'ich'] },
+      { t: 'Hyperdenses intraparenchymales Hämatom Stammganglien/Putamen links', w: 3, crit: true, k: ['putamen', 'stammganglien', 'basalganglien', 'linsenkern', 'intrazerebral', 'intraparenchym', 'haematom', 'hämatom', 'ich'] },
       { t: 'Größe/Volumen (ABC/2, ca. 15 ml)', w: 2, k: ['ml', 'abc/2', 'abc / 2', 'cm', 'mm'] },
       { t: 'Perifokales Ödem', w: 1, k: ['oedem', 'ödem', 'perifokal', 'hypodenser saum'] },
-      { t: 'Kein Ventrikeleinbruch', w: 2, neg: true, k: ['ventrikeleinbruch', 'intraventrikul', 'ivh'] },
+      { t: 'Ventrikeleinbruch (Seitenventrikel)', w: 2, k: ['ventrikeleinbruch', 'intraventrikul', 'ivh'] },
       { t: 'Geringe Mittellinienverlagerung', w: 1, k: ['mittellinie', 'mittellinienverlagerung'] },
       { t: 'Kein Hydrozephalus', w: 1, neg: true, k: ['hydrozephal', 'hydrocephal'] }
     ],
-    dx: { t: 'Akute hypertensive intrazerebrale Blutung loco typico (Putamen rechts)', k: ['intrazerebrale blutung', 'ich', 'hypertensiv', 'stammganglienblutung', 'putamenblutung', 'loco typico', 'massenblutung'] },
+    dx: { t: 'Akute hypertensive intrazerebrale Blutung loco typico (Putamen links)', k: ['intrazerebrale blutung', 'ich', 'hypertensiv', 'stammganglienblutung', 'putamenblutung', 'loco typico', 'massenblutung'] },
     cls: { n: 'ICH-Score', a: 'Volumen <30 ml (0), kein IVH (0), supratentoriell (0); GCS/Alter klinisch ergänzen', k: ['ich-score', 'ich score', 'abc/2'], info: 'ICH-Score (Hemphill): GCS 3–4 = 2, 5–12 = 1; Volumen ≥30 ml = 1; IVH = 1; infratentoriell = 1; Alter ≥80 = 1. Radiologisch: Volumen (ABC/2), IVH, Lokalisation, Spot-Sign in der CTA (Expansionsrisiko).' },
     ddx: ['Amyloidangiopathie (lobär, ältere Patienten)', 'Tumorblutung (heterogen, KM-Enhancement, Ödem unverhältnismäßig groß)', 'Hämorrhagische Transformation eines Infarkts', 'Gefäßmalformation (junge Patienten, atypische Lage)'],
-    befund: 'Keine Voraufnahmen. Hyperdenses intraparenchymales Hämatom im Bereich des Putamens rechts mit Ausdehnung in die Capsula externa, Ausmaße ca. 3,5 x 2,8 x 3,0 cm (Volumen nach ABC/2 ca. 15 ml). Schmaler perifokaler hypodenser Ödemsaum. Geringe Kompression des rechten Seitenventrikels, Mittellinienverlagerung ca. 3 mm nach links. Kein Ventrikeleinbruch, kein Hydrozephalus. Keine weiteren Blutungen. Darüber hinaus mäßige periventrikuläre Marklagerhypodensitäten im Sinne einer mikroangiopathischen Leukenzephalopathie.',
-    beurteilung: '1. Akute intrazerebrale Blutung im Putamen rechts (ca. 15 ml), Lokalisation typisch für eine hypertensive Genese. Kein Ventrikeleinbruch, kein Hydrozephalus, geringe Raumforderung.\n2. Mikroangiopathische Leukenzephalopathie.\nVerlaufskontrolle nach 6–24 h bzw. bei klinischer Verschlechterung; bei atypischem Verlauf CTA (Spot-Sign, Gefäßmalformation).',
+    befund: 'Keine Voraufnahmen. Hyperdenses intraparenchymales Hämatom im Bereich des Putamens links mit Ausdehnung in die Capsula externa, Ausmaße ca. 3,5 x 2,8 x 3,0 cm (Volumen nach ABC/2 ca. 15 ml). Schmaler perifokaler hypodenser Ödemsaum. Geringe Kompression des linken Seitenventrikels, Mittellinienverlagerung ca. 3 mm nach rechts. Einbruch der Blutung in das Ventrikelsystem (Seitenventrikel), kein Hydrozephalus. Keine weiteren Blutungen. Darüber hinaus mäßige periventrikuläre Marklagerhypodensitäten im Sinne einer mikroangiopathischen Leukenzephalopathie.',
+    beurteilung: '1. Akute intrazerebrale Blutung im Putamen links (ca. 15 ml), Lokalisation typisch für eine hypertensive Genese. Ventrikeleinbruch, kein Hydrozephalus, geringe Raumforderung.\n2. Mikroangiopathische Leukenzephalopathie.\nVerlaufskontrolle nach 6–24 h bzw. bei klinischer Verschlechterung; bei atypischem Verlauf CTA (Spot-Sign, Gefäßmalformation).',
     phr: ['„Hyperdenses intraparenchymales Hämatom ... mit einem Volumen nach ABC/2 von ca. 15 ml.“', '„Lokalisation typisch für eine hypertensive Genese (loco typico).“', 'Ventrikeleinbruch und Hydrozephalus immer positiv oder negativ erwähnen.'],
     pit: ['Lobäre Blutung bei Älteren → an Amyloidangiopathie denken (MRT: Mikroblutungen, kortikale Siderose).', 'Junge Patienten oder atypische Lokalisation → CTA/MRT zur Ursachensuche.'],
     rp: 'hypertensive intracerebral haemorrhage', ra: 'intracerebral hemorrhage'
@@ -196,8 +196,8 @@
   });
 
   L.push({
-    id: 'neuro-gbm', cat: 'Neuro', mod: 'MRT', lvl: 2, ort: 'Klinik', title: 'Glioblastom links frontal', side: 'links', measure: true,
-    klinik: '61-jähriger Patient, seit 4 Wochen Wesensänderung, Wortfindungsstörungen und morgendlicher Kopfschmerz. Erstmaliger Krampfanfall gestern.',
+    id: 'neuro-gbm', cat: 'Neuro', mod: 'MRT', lvl: 2, ort: 'Klinik', title: 'Glioblastom links temporal', side: 'links', measure: true,
+    klinik: '61-jähriger Patient, seit 4 Wochen Wortfindungsstörungen, Gedächtnisstörungen und morgendlicher Kopfschmerz. Erstmaliger Krampfanfall gestern.',
     frage: 'Raumforderung? Dignität?',
     img: {
       reg: 'kopf', series: ['t2', 'flair', 't1', 't1km', 'dwi'], n: 20, opt: { shift: -.04 },
@@ -206,18 +206,18 @@
         E(.3, -.38, .11, .1, 'fluid', { v: { t2: .9, flair: .45, t1: .15, t1km: .15, dwi: .12 }, z: [.5, .74], e: .3 })]
     },
     find: [
-      { t: 'Intraaxiale Raumforderung links frontal', w: 2, crit: true, k: ['raumforderung', 'intraaxial', 'tumor', 'laesion', 'läsion'] },
+      { t: 'Intraaxiale Raumforderung links temporal', w: 2, crit: true, k: ['raumforderung', 'intraaxial', 'tumor', 'laesion', 'läsion'] },
       { t: 'Girlandenförmiges / randständiges KM-Enhancement', w: 3, k: ['girland', 'randstaendig', 'randständig', 'ringfoermig', 'ringförmig', 'ring', 'enhancement', 'kontrastmittelaufnahme', 'km-aufnahme', 'anreicherung'] },
       { t: 'Zentrale Nekrose', w: 2, k: ['nekros', 'zentral'] },
       { t: 'Ausgedehntes perifokales FLAIR-hyperintenses Ödem/Infiltration', w: 2, k: ['oedem', 'ödem', 'flair', 'infiltration', 'perifokal'] },
       { t: 'Raumforderung mit Mittellinienverlagerung', w: 1, k: ['mittellinie', 'verlagerung', 'raumfordernd', 'masseneffekt'] },
       { t: 'Größe angegeben', w: 1, k: ['mm', 'cm'] }
     ],
-    dx: { t: 'Glioblastom (IDH-Wildtyp, ZNS-WHO-Grad 4) links frontal – Hauptdifferentialdiagnose', k: ['glioblastom', 'gbm', 'hochgradiges gliom', 'high-grade', 'hochmalign'] },
+    dx: { t: 'Glioblastom (IDH-Wildtyp, ZNS-WHO-Grad 4) links temporal – Hauptdifferentialdiagnose', k: ['glioblastom', 'gbm', 'hochgradiges gliom', 'high-grade', 'hochmalign'] },
     cls: { n: 'WHO-ZNS-Klassifikation 2021 (CNS5)', a: 'Glioblastom, IDH-Wildtyp, ZNS-WHO-Grad 4', k: ['who', 'grad 4', 'idh'], info: 'CNS5 (2021): Glioblastom = IDH-Wildtyp-Astrozytom des Erwachsenen, Grad 4 – auch ohne Nekrose/Gefäßproliferation bei TERT-Promotor-Mutation, EGFR-Amplifikation oder +7/−10. IDH-mutierte Tumoren heißen „Astrozytom, IDH-mutiert, Grad 2–4“. Radiologisch: Nekrose, girlandenförmiges Enhancement, Balkeninfiltration („Schmetterling“), erhöhtes rCBV in der Perfusion.' },
     ddx: ['Solitäre Metastase (scharf begrenzt, Ödem unverhältnismäßig, oft Grenze Mark/Rinde)', 'Hirnabszess (DWI-Restriktion im Zentrum, glatter dünner Ring)', 'Primäres ZNS-Lymphom (homogenes Enhancement, DWI-Restriktion, periventrikulär)', 'Tumefaktive Demyelinisierung (offener Ring)'],
-    befund: 'Keine Voraufnahmen. Intraaxiale Raumforderung links frontal mit einer Ausdehnung von ca. 4,5 x 4,0 x 4,2 cm. Nach KM-Gabe kräftiges, irreguläres girlandenförmiges randständiges Enhancement mit zentraler, nicht anreichernder T2-hyperintenser Nekrose. Keine Diffusionsrestriktion der Nekrosezone. Ausgedehnte perifokale T2/FLAIR-Hyperintensität im Marklager links frontal (Ödem/nicht anreichernde Tumorinfiltration). Raumforderung mit Kompression des linken Vorderhorns und Mittellinienverlagerung um ca. 5 mm nach rechts. Kein Hydrozephalus. Keine weiteren Läsionen.',
-    beurteilung: '1. Nekrotische, girlandenförmig KM-anreichernde intraaxiale Raumforderung links frontal mit ausgedehntem Ödem und Mittellinienverlagerung (5 mm) – in erster Linie Glioblastom (IDH-Wildtyp, ZNS-WHO-Grad 4).\nDD solitäre Metastase, weniger wahrscheinlich Abszess (keine zentrale Diffusionsrestriktion).\nEmpfehlung: Vorstellung im Neuroonkologischen Tumorboard, ggf. Perfusion/Spektroskopie, Staging-CT Thorax/Abdomen zum Ausschluss eines Primärtumors.',
+    befund: 'Keine Voraufnahmen. Intraaxiale Raumforderung links temporal mit einer Ausdehnung von ca. 4,5 x 4,0 x 4,2 cm. Nach KM-Gabe kräftiges, irreguläres girlandenförmiges randständiges Enhancement mit zentraler, nicht anreichernder T2-hyperintenser Nekrose. Keine Diffusionsrestriktion der Nekrosezone. Ausgedehnte perifokale T2/FLAIR-Hyperintensität im Marklager links temporal (Ödem/nicht anreichernde Tumorinfiltration). Raumforderung mit Kompression des linken Temporalhorns und Seitenventrikels und Mittellinienverlagerung um ca. 5 mm nach rechts. Kein Hydrozephalus. Keine weiteren Läsionen.',
+    beurteilung: '1. Nekrotische, girlandenförmig KM-anreichernde intraaxiale Raumforderung links temporal mit ausgedehntem Ödem und Mittellinienverlagerung (5 mm) – in erster Linie Glioblastom (IDH-Wildtyp, ZNS-WHO-Grad 4).\nDD solitäre Metastase, weniger wahrscheinlich Abszess (keine zentrale Diffusionsrestriktion).\nEmpfehlung: Vorstellung im Neuroonkologischen Tumorboard, ggf. Perfusion/Spektroskopie, Staging-CT Thorax/Abdomen zum Ausschluss eines Primärtumors.',
     phr: ['„Girlandenförmiges, randständiges KM-Enhancement mit zentraler Nekrose.“', '„Perifokale T2/FLAIR-Hyperintensität (Ödem bzw. nicht anreichernde Tumorinfiltration).“', '„Keine Diffusionsrestriktion der Nekrosezone“ – wichtig zur Abgrenzung vom Abszess.'],
     pit: ['Abszess vs. nekrotischer Tumor: DWI im Zentrum! Abszess = Restriktion.', 'Lymphom vor Biopsie: keine Steroide (Befund kann verschwinden) – Hinweis im Befund sinnvoll, wenn Lymphom in der DD.'],
     rp: 'glioblastoma', ra: 'brain tumor'
