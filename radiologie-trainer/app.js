@@ -3,7 +3,8 @@
   'use strict';
   const CASES = window.RT_CASES || [];
   const BY = Object.fromEntries(CASES.map(c => [c.id, c]));
-  const PLAN = window.RT_PLAN, LESSONS = window.RT_LESSONS;
+  const PLAN = window.RT_PLAN, LESSONS = window.RT_LESSONS, KLESSONS = window.RT_KLESSONS || [];
+  const ALL_LESSONS = LESSONS.concat(KLESSONS);
   const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -49,13 +50,13 @@
   }
 
   // ---------- Router ----------
-  const VIEWS = { heute: vHome, plan: vPlan, faelle: vLib, msk: vMsk, wissen: vWissen, fortschritt: vProg };
+  const VIEWS = { heute: vHome, plan: vPlan, faelle: vLib, msk: vMsk, kardio: vKardio, wissen: vWissen, fortschritt: vProg };
   let viewer = null, dict = null;
   function route() {
     const h = (location.hash || '#heute').slice(1);
     cleanupCase();
     let v = h.split('-')[0];
-    document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === (v === 'fall' ? 'faelle' : v === 'tag' ? 'plan' : v === 'lektion' ? 'msk' : v) ? 'page' : 'false'));
+    document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === (v === 'fall' ? 'faelle' : v === 'tag' ? 'plan' : v === 'lektion' ? (h.startsWith('lektion-kar') ? 'kardio' : 'msk') : v) ? 'page' : 'false'));
     window.scrollTo(0, 0);
     if (v === 'fall') return vCase(h.slice(5));
     if (v === 'tag') return vDay(+h.slice(4));
@@ -70,10 +71,10 @@
 
   function scorePill(s) { if (s == null) return '<span class="pill none">offen</span>'; const c = s >= 80 ? 'good' : s >= 55 ? 'warn' : 'bad'; return `<span class="pill ${c}">${s} %</span>`; }
   function caseLabel(c, reveal) { return (reveal || !ST.hideTitles || done(c.id)) ? esc(c.title) : `${esc(c.mod)} · ${esc(regName(c))} – ${esc(c.klinik.split(/[.,]/)[0])}`; }
-  function regName(c) { const r = c.img.reg; return ({ kopf: 'Kopf', thorax: 'Thorax', abdomen: 'Abdomen', becken: 'Becken', lws: 'LWS', knie: 'Knie', schulter: 'Schulter', xthorax: 'Thorax', xhand: 'Handgelenk', xosg: 'OSG', xbecken: 'Becken/Hüfte', xknie: 'Knie', xellenbogen: 'Ellenbogen', xschulter: 'Schulter', xabdomen: 'Abdomen' })[r] || r; }
+  function regName(c) { const r = c.img.reg; return ({ kopf: 'Kopf', thorax: 'Thorax', abdomen: 'Abdomen', becken: 'Becken', lws: 'LWS', knie: 'Knie', schulter: 'Schulter', xthorax: 'Thorax', xhand: 'Handgelenk', xosg: 'OSG', xbecken: 'Becken/Hüfte', xknie: 'Knie', xellenbogen: 'Ellenbogen', xschulter: 'Schulter', xabdomen: 'Abdomen', herzsax: 'Herz (Kurzachse)', koro: 'Koronarien' })[r] || r; }
   function caseRow(c, dayD) {
     const b = best(c.id);
-    return `<div class="item"><div class="grow"><button class="linkish" data-open="${c.id}" ${dayD ? `data-day="${dayD}"` : ''}><div style="font-weight:600">${caseLabel(c)}</div><div class="row small muted" style="gap:6px;margin-top:3px"><span class="tag${c.cat === 'MSK' ? ' msk' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik + Praxis' : c.ort)}</span><span class="tag">Stufe ${c.lvl}</span></div></button></div>${scorePill(b)}</div>`;
+    return `<div class="item"><div class="grow"><button class="linkish" data-open="${c.id}" ${dayD ? `data-day="${dayD}"` : ''}><div style="font-weight:600">${caseLabel(c)}</div><div class="row small muted" style="gap:6px;margin-top:3px"><span class="tag${c.cat === 'MSK' ? ' msk' : c.cat === 'Kardio' ? ' kar' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik + Praxis' : c.ort)}</span><span class="tag">Stufe ${c.lvl}</span></div></button></div>${scorePill(b)}</div>`;
   }
   function bindOpen(root) { root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { CTX.day = b.dataset.day ? +b.dataset.day : null; go('fall-' + b.dataset.open); })); }
   const CTX = { day: null };
@@ -103,7 +104,7 @@
           <h2>Zufallsfall</h2>
           <p class="muted small">Ein Fall, den du noch nicht oder am schlechtesten gelöst hast – passend zum Filter.</p>
           <div class="row" id="rfilter">
-            ${['Alle', 'Neuro', 'Thorax', 'Abdomen', 'MSK'].map((x, i) => `<button class="chip" data-cat="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}
+            ${['Alle', 'Neuro', 'Thorax', 'Kardio', 'Abdomen', 'MSK'].map((x, i) => `<button class="chip" data-cat="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}
           </div>
           <div class="row" id="rmod">
             ${['Alle', 'Röntgen', 'CT', 'MRT'].map((x, i) => `<button class="chip" data-mod="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}
@@ -116,6 +117,7 @@
           </div>
         </section>
       </div>
+      <section class="card row" style="justify-content:space-between"><div style="min-width:0;flex:1"><div class="eyebrow">Zusatzblock</div><h2 style="margin-top:2px">Kardio-Kurs</h2><p class="small muted" style="margin-top:4px">${KLESSONS.length} Schritte von Anatomie und Segmentmodell bis Kardiomyopathien – ${CASES.filter(c => c.cat === 'Kardio' && done(c.id)).length}/${CASES.filter(c => c.cat === 'Kardio').length} Fälle gelöst. Ideal an den Wiederholungstagen 7, 14, 21 oder zusätzlich.</p></div><a class="btn" href="#kardio">Kardio-Kurs öffnen</a></section>
       <section class="card flat small muted">Die Bilder sind schematische, scrollbare Simulationen (keine echten Patientendaten). Zu jedem Fall gibt es Links zu echten Fällen auf Radiopaedia und zu Radiology Assistant; eigene Bildserien kannst du im Viewer laden.</section>
     </div>`;
     bindOpen(app);
@@ -140,7 +142,8 @@
     app.innerHTML = `<div class="stack"><div><div class="eyebrow">Gestartet am ${new Date(ST.start).toLocaleDateString('de-DE')}</div><h1>30-Tage-Plan</h1><p class="muted" style="margin-top:6px;max-width:65ch">Täglich 2–3 Fälle (ca. 30–45 Minuten). Jede Woche endet mit einer Wiederholung, MSK läuft als eigener Strang zweimal pro Woche mit Lektion. Du kannst jeden Tag jederzeit öffnen.</p></div>
       ${[1, 2, 3, 4].map(w => `<section class="card"><div class="weekhead"><h2>Woche ${w}</h2><span class="muted small">${esc(RT_WEEKS[w])}</span></div><div class="list" style="margin-top:8px">
         ${PLAN.filter(p => p.w === w).map(p => { const s = dayStatus(p); const fin = s.n && s.k >= s.n; return `<div class="item"><span class="daynum">Tag ${p.d}</span><div class="grow"><a href="#tag-${p.d}" style="text-decoration:none;color:inherit"><div style="font-weight:600">${esc(p.t)} ${p.msk ? '<span class="tag msk">MSK</span>' : ''} ${p === cur ? '<span class="pill warn">aktuell</span>' : ''}</div><div class="small muted">${esc(p.f)}</div></a></div>${fin ? scorePill(s.avg) : s.k ? `<span class="pill warn">${s.k}/${s.n}</span>` : '<span class="pill none">offen</span>'}</div>`; }).join('')}
-      </div></section>`).join('')}</div>`;
+      </div></section>`).join('')}
+      <section class="card"><div class="weekhead"><h2>Zusatzblock Kardio</h2><span class="muted small">flexibel einschieben, z. B. an den Wiederholungstagen</span></div><div class="list" style="margin-top:8px">${KLESSONS.map((l, i) => { const cs = l.cases.map(id => BY[id]).filter(Boolean); const k = cs.filter(c => done(c.id)).length; return `<div class="item"><span class="daynum">K${i + 1}</span><div class="grow"><a href="#lektion-${l.id}" style="text-decoration:none;color:inherit"><div style="font-weight:600">${esc(l.t.replace(/^Schritt \d+: /, ''))} <span class="tag kar">Kardio</span></div><div class="small muted">${cs.length ? cs.length + ' Fälle' : 'Lektion'}</div></a></div>${cs.length ? `<span class="pill ${k === cs.length ? 'good' : k ? 'warn' : 'none'}">${k}/${cs.length}</span>` : ''}</div>`; }).join('')}</div></section></div>`;
   }
   function vDay(n) {
     const d = PLAN.find(p => p.d === n); if (!d) return vPlan();
@@ -156,9 +159,9 @@
   // ---------- Bibliothek ----------
   function vLib() {
     const f = { cat: 'Alle', mod: 'Alle', ort: 'Alle', q: '' };
-    app.innerHTML = `<div class="stack"><div><h1>Fälle</h1><p class="muted" style="margin-top:6px">${CASES.length} Fälle aus Neuro, Thorax, Abdomen und MSK. Titel bleiben verborgen, bis du den Fall gelöst hast.</p></div>
+    app.innerHTML = `<div class="stack"><div><h1>Fälle</h1><p class="muted" style="margin-top:6px">${CASES.length} Fälle aus Neuro, Thorax, Kardio, Abdomen und MSK. Titel bleiben verborgen, bis du den Fall gelöst hast.</p></div>
       <section class="card stack">
-        <div class="row" id="fcat">${['Alle', 'Neuro', 'Thorax', 'Abdomen', 'MSK'].map((x, i) => `<button class="chip" data-v="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}</div>
+        <div class="row" id="fcat">${['Alle', 'Neuro', 'Thorax', 'Kardio', 'Abdomen', 'MSK'].map((x, i) => `<button class="chip" data-v="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}</div>
         <div class="row" id="fmod">${['Alle', 'Röntgen', 'CT', 'MRT'].map((x, i) => `<button class="chip" data-v="${x}" aria-pressed="${i === 0}">${x}</button>`).join('')}<span class="sep"></span>${['Alle', 'Klinik', 'Praxis'].map((x, i) => `<button class="chip" data-o="${x}" aria-pressed="${i === 0}">${x === 'Alle' ? 'Klinik + Praxis' : x}</button>`).join('')}</div>
         <div class="row"><input type="search" id="q" placeholder="Suche (nur gelöste Titel, Klinik)" style="flex:1"><label class="row small"><input type="checkbox" id="hide" ${ST.hideTitles ? 'checked' : ''}> Titel verbergen</label></div>
       </section>
@@ -182,18 +185,48 @@
     app.innerHTML = `<div class="stack"><div><div class="eyebrow">Eigener Trainingsstrang</div><h1>MSK-Kurs</h1><p class="muted" style="margin-top:6px;max-width:65ch">Bewegungsapparat Schritt für Schritt: erst die Lektion mit Befundschema, dann die passenden Fälle. ${solved}/${msk.length} MSK-Fälle gelöst.</p></div>
       <div class="grid2">${LESSONS.map((l, i) => { const cs = l.cases.map(id => BY[id]).filter(Boolean); const k = cs.filter(c => done(c.id)).length; return `<a class="card" href="#lektion-${l.id}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Lektion ${i}</span><h3>${esc(l.t)}</h3><p class="small muted">${esc(l.intro.slice(0, 140))}…</p><div class="row small"><span class="pill ${k === cs.length ? 'good' : k ? 'warn' : 'none'}">${k}/${cs.length} Fälle</span></div></a>`; }).join('')}</div></div>`;
   }
+  function vKardio() {
+    const kc = CASES.filter(c => c.cat === 'Kardio');
+    const solved = kc.filter(c => done(c.id)).length;
+    app.innerHTML = `<div class="stack"><div><div class="eyebrow">Zusatzblock</div><h1>Kardio-Kurs</h1><p class="muted" style="margin-top:6px;max-width:65ch">Kardiale Bildgebung Schritt für Schritt: Anatomie und Segmentmodell, Kalk-Score und Koronar-CTA, Kardio-MRT, Infarkt, Kardiomyopathien und kardiale Notfälle im CT. Arbeite die Schritte in Reihenfolge ab – jede Lektion endet mit Fällen. ${solved}/${kc.length} Kardio-Fälle gelöst.</p></div>
+      <div class="list card">${KLESSONS.map((l, i) => { const cs = l.cases.map(id => BY[id]).filter(Boolean); const k = cs.filter(c => done(c.id)).length; return `<div class="item"><span class="stepnum">${i + 1}</span><div class="grow"><a href="#lektion-${l.id}" style="text-decoration:none;color:inherit"><h3>${esc(l.t.replace(/^Schritt \d+: /, ''))}</h3><p class="small muted" style="margin-top:2px">${esc(l.intro.slice(0, 150))}…</p></a></div>${cs.length ? `<span class="pill ${k === cs.length ? 'good' : k ? 'warn' : 'none'}">${k}/${cs.length}</span>` : '<span class="pill none">Lektion</span>'}</div>`; }).join('')}</div></div>`;
+  }
+  function bullseye() {
+    const cx = 130, cy = 130, rings = [[118, 88, 6, 1], [88, 58, 6, 7], [58, 28, 4, 13]];
+    const terr = n => [1, 2, 7, 8, 13, 14, 17].includes(n) ? 'lad' : [3, 4, 9, 10, 15].includes(n) ? 'rca' : 'lcx';
+    const pt = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+    let s = '';
+    rings.forEach(([ro, ri, n, start]) => {
+      const step = 360 / n, off = n === 6 ? 60 : 45;
+      for (let i = 0; i < n; i++) {
+        const a0 = off + i * step, a1 = a0 + step, seg = start + i;
+        const [x0, y0] = pt(ro, a0), [x1, y1] = pt(ro, a1), [x2, y2] = pt(ri, a1), [x3, y3] = pt(ri, a0);
+        const [tx, ty] = pt((ro + ri) / 2, (a0 + a1) / 2);
+        s += `<path d="M${x0} ${y0} A${ro} ${ro} 0 0 0 ${x1} ${y1} L${x2} ${y2} A${ri} ${ri} 0 0 1 ${x3} ${y3} Z" fill="var(--${terr(seg)})" stroke="var(--surface)" stroke-width="2"/><text x="${tx}" y="${ty + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">${seg}</text>`;
+      }
+    });
+    s += `<circle cx="${cx}" cy="${cy}" r="28" fill="var(--lad)" stroke="var(--surface)" stroke-width="2"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--surface)">17</text>`;
+    const lab = (x, y, t, anc) => `<text x="${x}" y="${y}" text-anchor="${anc || 'middle'}" font-size="11" fill="var(--muted)">${t}</text>`;
+    s += lab(130, 8, 'anterior') + lab(130, 262, 'inferior') + lab(-6, 134, 'septal', 'end') + lab(266, 134, 'lateral', 'start');
+    return `<div class="row" style="align-items:center;gap:20px"><svg viewBox="-52 -6 364 276" width="320" style="max-width:100%" role="img" aria-label="17-Segment-Modell der AHA mit Koronarterritorien">${s}</svg>
+      <div class="small stack" style="gap:6px;min-width:0"><b>17-Segment-Modell (AHA)</b><span>Außen: basal 1–6 · Mitte: mittventrikulär 7–12 · innen: apikal 13–16 · Zentrum: Apex 17</span><span><span class="sw" style="background:var(--lad)"></span>RIVA (LAD)</span><span><span class="sw" style="background:var(--rca)"></span>RCA</span><span><span class="sw" style="background:var(--lcx)"></span>RCX</span><span class="muted">Basal: 1 anterior, 2 anteroseptal, 3 inferoseptal, 4 inferior, 5 inferolateral, 6 anterolateral.</span></div></div>`;
+  }
   function vLesson(id) {
-    const l = LESSONS.find(x => x.id === id); if (!l) return vMsk();
-    app.innerHTML = `<div class="stack"><a href="#msk" class="small">← MSK-Kurs</a>
-      <section class="card stack"><div><div class="eyebrow">MSK-Lektion</div><h1 style="margin-top:4px">${esc(l.t)}</h1></div><p style="max-width:68ch">${esc(l.intro)}</p></section>
+    const l = ALL_LESSONS.find(x => x.id === id); if (!l) return vMsk();
+    const kar = id.startsWith('kar');
+    const idx = kar ? KLESSONS.indexOf(l) : -1, nextL = kar ? KLESSONS[idx + 1] : null;
+    app.innerHTML = `<div class="stack"><a href="#${kar ? 'kardio' : 'msk'}" class="small">← ${kar ? 'Kardio-Kurs' : 'MSK-Kurs'}</a>
+      <section class="card stack"><div><div class="eyebrow">${kar ? 'Kardio-Lektion ' + (idx + 1) + ' von ' + KLESSONS.length : 'MSK-Lektion'}</div><h1 style="margin-top:4px">${esc(l.t)}</h1></div><p style="max-width:68ch">${esc(l.intro)}</p></section>
+      ${l.bullseye ? `<section class="card">${bullseye()}</section>` : ''}
       <div class="grid2">
-        <section class="card"><h2>Befundschema</h2><ol style="margin:10px 0 0;padding-left:20px">${l.schema.map(s => `<li style="margin-top:6px">${esc(s)}</li>`).join('')}</ol></section>
+        <section class="card"><h2>${kar ? 'Schritt für Schritt' : 'Befundschema'}</h2><ol style="margin:10px 0 0;padding-left:20px">${l.schema.map(s => `<li style="margin-top:6px">${esc(s)}</li>`).join('')}</ol></section>
         <div class="stack">
           <section class="card"><h2>Merke</h2><ul class="clean" style="margin-top:10px">${l.merke.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>
           <section class="card"><h2>Normwerte</h2><div class="tablewrap"><table class="norm" style="margin-top:8px">${l.norm.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div></section>
         </div>
       </div>
-      <section class="card"><h2>Fälle zur Lektion</h2><div class="list" style="margin-top:8px">${l.cases.map(id => BY[id] ? caseRow(BY[id]) : '').join('')}</div></section></div>`;
+      ${l.cases.length ? `<section class="card"><h2>Fälle zur Lektion</h2><div class="list" style="margin-top:8px">${l.cases.map(id => BY[id] ? caseRow(BY[id]) : '').join('')}</div></section>` : ''}
+      ${nextL ? `<a class="btn primary" href="#lektion-${nextL.id}" style="align-self:flex-start">Weiter: ${esc(nextL.t.replace(/^Schritt \d+: /, ''))}</a>` : ''}</div>`;
     bindOpen(app);
   }
 
@@ -226,7 +259,7 @@
 
   // ---------- Fortschritt ----------
   function vProg() {
-    const cats = ['Neuro', 'Thorax', 'Abdomen', 'MSK'];
+    const cats = ['Neuro', 'Thorax', 'Kardio', 'Abdomen', 'MSK'];
     const hist = Object.entries(ST.res).flatMap(([id, a]) => a.map(r => Object.assign({ id }, r))).sort((a, b) => b.t - a.t);
     app.innerHTML = `<div class="stack"><h1>Fortschritt</h1>
       <section class="card"><h2>Nach Bereich</h2><div style="margin-top:10px;display:flex;flex-direction:column;gap:12px">${cats.map(cat => {
@@ -240,10 +273,10 @@
   }
 
   // ---------- Fallansicht ----------
-  const SER = { ct: 'CT nativ', ctv: 'CT venös', cta: 'CT arteriell', t1: 'T1', t2: 'T2', flair: 'FLAIR', dwi: 'DWI b1000', adc: 'ADC', t1km: 'T1 + KM', pdfs: 'PD fs', xr: 'Röntgen' };
+  const SER = { cine: 'Cine SSFP', lge: 'LGE', stir: 'T2-STIR', perf: 'Perfusion', ct: 'CT nativ', ctv: 'CT venös', cta: 'CT arteriell', t1: 'T1', t2: 'T2', flair: 'FLAIR', dwi: 'DWI b1000', adc: 'ADC', t1km: 'T1 + KM', pdfs: 'PD fs', xr: 'Röntgen' };
   const VIEWN = { pa: 'p.a.', lat: 'seitlich', ap: 'a.p.', dp: 'd.p.', y: 'Y-Aufnahme' };
-  const WNAME = { hirn: 'Hirn', subdural: 'Subdural', weichteil: 'Weichteil', leber: 'Leber', lunge: 'Lunge', knochen: 'Knochen', angio: 'Angio' };
-  const ORIENT = { kopf: ['R', 'L', 'A', 'P'], thorax: ['R', 'L', 'A', 'P'], abdomen: ['R', 'L', 'A', 'P'], becken: ['R', 'L', 'A', 'P'], lws: ['A', 'P', 'Kr', 'Ka'], knie: ['A', 'P', 'Kr', 'Ka'], schulter: ['Lat', 'Med', 'Kr', 'Ka'] };
+  const WNAME = { koro: 'Koronar', hirn: 'Hirn', subdural: 'Subdural', weichteil: 'Weichteil', leber: 'Leber', lunge: 'Lunge', knochen: 'Knochen', angio: 'Angio' };
+  const ORIENT = { kopf: ['R', 'L', 'A', 'P'], thorax: ['R', 'L', 'A', 'P'], abdomen: ['R', 'L', 'A', 'P'], becken: ['R', 'L', 'A', 'P'], lws: ['A', 'P', 'Kr', 'Ka'], knie: ['A', 'P', 'Kr', 'Ka'], schulter: ['Lat', 'Med', 'Kr', 'Ka'], herzsax: ['Sept', 'Lat', 'Ant', 'Inf'] };
 
   function cleanupCase() {
     if (viewer) { viewer.destroy(); viewer = null; }
@@ -261,7 +294,7 @@
       <div class="row" style="justify-content:space-between"><div class="row small">${day ? `<a href="#tag-${day.d}">← Tag ${day.d}: ${esc(day.t)}</a><span class="muted">Fall ${qpos + 1}/${queue.length}</span>` : '<a href="#faelle">← Fälle</a>'}</div><span class="timer" id="tm">00:00</span></div>
       <div class="caselayout">
         <div class="stack" style="gap:12px">
-          <section class="card clin"><div class="row" style="gap:6px"><span class="tag${c.cat === 'MSK' ? ' msk' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)} ${esc(regName(c))}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik/Praxis' : c.ort)}</span>${c.lesson ? `<a class="tag" href="#lektion-${c.lesson}">Lektion</a>` : ''}</div>
+          <section class="card clin"><div class="row" style="gap:6px"><span class="tag${c.cat === 'MSK' ? ' msk' : c.cat === 'Kardio' ? ' kar' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)} ${esc(regName(c))}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik/Praxis' : c.ort)}</span>${c.lesson ? `<a class="tag" href="#lektion-${c.lesson}">Lektion</a>` : ''}</div>
             <p style="margin-top:10px"><b>Klinik:</b> ${esc(c.klinik)}</p><p><b>Fragestellung:</b> ${esc(c.frage)}</p></section>
           <section class="viewer" id="viewer"></section>
         </div>
@@ -530,7 +563,7 @@ ${txt}`;
     function buf(ser, i) { const k = ser + '|' + i; if (!cache.has(k)) cache.set(k, E.renderValues(img, i, ser)); return cache.get(k); }
     function drawWpre() {
       const w = root.querySelector('#wpre');
-      if (isCT(st.ser) && !st.own) w.innerHTML = ['hirn', 'subdural', 'weichteil', 'leber', 'lunge', 'knochen', 'angio'].filter(k => img.reg === 'kopf' ? ['hirn', 'subdural', 'knochen'].includes(k) : k !== 'hirn' && k !== 'subdural').map(k => `<button class="chip" data-win="${k}" aria-pressed="false">${WNAME[k]}</button>`).join('');
+      if (isCT(st.ser) && !st.own) w.innerHTML = ['hirn', 'subdural', 'weichteil', 'leber', 'lunge', 'knochen', 'angio', 'koro'].filter(k => img.reg === 'kopf' ? ['hirn', 'subdural', 'knochen'].includes(k) : img.reg === 'koro' ? ['koro', 'weichteil'].includes(k) : k !== 'hirn' && k !== 'subdural' && k !== 'koro').map(k => `<button class="chip" data-win="${k}" aria-pressed="false">${WNAME[k]}</button>`).join('');
       else w.innerHTML = '';
       w.querySelectorAll('[data-win]').forEach(b => b.onclick = () => { st.wl = E.WIN[b.dataset.win].slice(); draw(); });
     }
@@ -553,7 +586,7 @@ ${txt}`;
       ctx.fillText(sName, 12, 10);
       ctx.fillStyle = '#9fb3bb'; ctx.fillText(`${c.mod} ${regName(c)}`, 12, 30);
       ctx.textAlign = 'right'; ctx.fillStyle = '#e9eef0'; ctx.fillText(`${views && !st.own ? 'Ebene' : 'Bild'} ${cur + 1}/${total}`, W - 12, 10);
-      if (!st.own && !views) { ctx.fillStyle = '#9fb3bb'; ctx.fillText(`Pos ${Math.round((cur - (n - 1) / 2) * (img.slice || 5))} mm`, W - 12, 30); }
+      if (!st.own && !views) { ctx.fillStyle = '#9fb3bb'; ctx.fillText(img.reg === 'koro' ? `Rotation ${Math.round(cur * 360 / n)}°` : img.reg === 'herzsax' ? (cur < n / 3 ? 'basal' : cur < 2 * n / 3 ? 'mittventrikulär' : 'apikal') : `Pos ${Math.round((cur - (n - 1) / 2) * (img.slice || 5))} mm`, W - 12, 30); }
       ctx.textBaseline = 'bottom'; ctx.textAlign = 'left'; ctx.fillStyle = '#9fb3bb';
       if (!st.own) ctx.fillText(isCT(st.ser) ? `W ${Math.round(st.wl[1])}  L ${Math.round(st.wl[0])}` : `W ${st.wl[1].toFixed(2)}  L ${st.wl[0].toFixed(2)}`, 12, W - 10);
       // Maßstab

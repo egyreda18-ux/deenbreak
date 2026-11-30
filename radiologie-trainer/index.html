@@ -11,13 +11,15 @@
   --good:#23794a; --good-soft:#dcefe3; --warn:#9a6200; --warn-soft:#f6ead2; --bad:#b42b2b; --bad-soft:#f6dcdc;
   --pacs:#050708; --pacs-ink:#e9eef0; --pacs-anno:#f2d675;
   --f-display:"Archivo","Segoe UI",system-ui,sans-serif; --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --r:10px;
+  --r:10px; --lad:#2c62a8; --rca:#b0512a; --lcx:#2f7d44;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --lad:#6ea2e6; --rca:#e58a5e; --lcx:#6cc283;
   --bg:#0c1215; --surface:#131b20; --surface2:#182228; --line:#26343c; --ink:#e3ebee; --muted:#93a5ae;
   --accent:#37c0bd; --accent-ink:#04181a; --accent-soft:#123335;
   --good:#5cc98b; --good-soft:#143322; --warn:#e3b049; --warn-soft:#352a12; --bad:#ef7a7a; --bad-soft:#3a1818; color-scheme:dark}}
 :root[data-theme="dark"]{
+  --lad:#6ea2e6; --rca:#e58a5e; --lcx:#6cc283;
   --bg:#0c1215; --surface:#131b20; --surface2:#182228; --line:#26343c; --ink:#e3ebee; --muted:#93a5ae;
   --accent:#37c0bd; --accent-ink:#04181a; --accent-soft:#123335;
   --good:#5cc98b; --good-soft:#143322; --warn:#e3b049; --warn-soft:#352a12; --bad:#ef7a7a; --bad-soft:#3a1818; color-scheme:dark}
@@ -65,6 +67,9 @@ main{padding-block:20px 60px}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;padding:2px 7px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .tag.msk{border-color:var(--warn);color:var(--warn)}
+.tag.kar{border-color:var(--lad);color:var(--lad)}
+.stepnum{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;flex:none}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px}
 .pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.none{background:var(--surface2);color:var(--muted)}
 .list{display:flex;flex-direction:column}
@@ -146,6 +151,7 @@ input[type="search"],select{border:1px solid var(--line);background:var(--surfac
       <a href="#plan" data-v="plan">30-Tage-Plan</a>
       <a href="#faelle" data-v="faelle">Fälle</a>
       <a href="#msk" data-v="msk">MSK-Kurs</a>
+      <a href="#kardio" data-v="kardio">Kardio-Kurs</a>
       <a href="#wissen" data-v="wissen">Nachschlagen</a>
       <a href="#fortschritt" data-v="fortschritt">Fortschritt</a>
     </nav>
@@ -159,5 +165,6 @@ input[type="search"],select{border:1px solid var(--line);background:var(--surfac
 <script src="cases-thorax.js"></script>
 <script src="cases-abdomen.js"></script>
 <script src="cases-msk.js"></script>
+<script src="cases-kardio.js"></script>
 <script src="content.js"></script>
 <script src="app.js"></script>

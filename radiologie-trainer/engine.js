@@ -35,7 +35,7 @@
     contrast:{ ct: 350, ctv: 350, cta: 350, t1: .9, t2: .2, xr: .9 },
     metal:  { ct: 3000, t1: 0, t2: 0, xr: 1 }
   };
-  const FALLBACK = { ctv: 'ct', cta: 'ctv', t1km: 't1', pdfs: 't2', adc: 't2', dwi: 't2', flair: 't2' };
+  const FALLBACK = { ctv: 'ct', cta: 'ctv', t1km: 't1', pdfs: 't2', adc: 't2', dwi: 't2', flair: 't2', cine: 't2', lge: 't1', stir: 'pdfs', perf: 't1' };
 
   function tv(t, s) {
     if (t == null) return 0;
@@ -309,6 +309,21 @@
     p.push(R(-.48, 0, .12, 2.2, 'blood', { e: .2 }));
     return p;
   };
+  // Kardio-MRT-Werte (Cine-SSFP, LGE, T2-STIR, Perfusion)
+  Object.assign(T.blood, { cine: .85, lge: .38, stir: .04, perf: .75 });
+  Object.assign(T.myo, { cine: .22, lge: .04, stir: .3, perf: .42 });
+  Object.assign(T.fat, { cine: .8, lge: .55, stir: .06, perf: .5 });
+  Object.assign(T.lung, { cine: .05, lge: .03, stir: .02, perf: .03 });
+  Object.assign(T.liver, { cine: .35, lge: .3, stir: .25, perf: .4 });
+  Object.assign(T.fluid, { cine: .9, lge: .15, stir: .9, perf: .1 });
+  Object.assign(T.muscle, { cine: .2, lge: .15, stir: .2, perf: .25 });
+  Object.assign(T.dura, { cine: .1, lge: .2, stir: .1, perf: .1 });
+  Object.assign(T.marrow, { cine: .7, lge: .5, stir: .1, perf: .4 });
+  Object.assign(T.skin, { cine: .4, lge: .3, stir: .3, perf: .3 });
+  T.scar = { ct: 50, ctv: 90, t1: .3, t2: .3, cine: .2, lge: .95, stir: .3, perf: .15, xr: .46 };
+  T.myoedema = { ct: 45, t1: .35, t2: .55, cine: .26, lge: .1, stir: .78, perf: .42, xr: .46 };
+  T.plaque = { ct: 40, ctv: 45, cta: 45, xr: .46 };
+  T.calc = { ct: 900, ctv: 950, cta: 1000, xr: .9 };
   T.discdeg = { ct: 82, t1: .3, t2: .18, pdfs: .15, xr: .45 };
   T.edema = { ct: 30, t1: .25, t2: .72, flair: .75, dwi: .45, adc: .7, pdfs: .88, t1km: .3, xr: .45 };
 
@@ -547,6 +562,48 @@
     return p;
   };
 
+
+  // Herz-Kurzachse (MRT), z 0 = Basis, 1 = Apex; Septum = Bild links, anterior = oben
+  function heartK(z) { return Math.max(.25, 1 - .62 * Math.pow(z, 1.7)); }
+  ANAT.herzsax = function (z, o) {
+    const p = [], k = heartK(z), lv = o.lv || 1, wall = o.wall || 1, rv = o.rv || 1;
+    p.push(E(0, .1, .97, .78, 'skin', { e: .03 }));
+    p.push(E(0, .1, .94, .75, 'fat', { e: .04 }));
+    p.push(E(0, .08, .88, .68, 'muscle', { e: .06 }));
+    p.push(E(-.64, .02, .4, .6, 'lung', { e: .08 }));
+    p.push(E(.7, .02, .38, .6, 'lung', { e: .08 }));
+    if (z > .45) p.push(E(-.45, .82, .5, .22, 'liver', { e: .1 }));
+    const pk = k * Math.max(lv * .9, 1);
+    p.push(E(-.06 + .05 * (1 - k), .02, .44 * pk + .015, .3 * pk + .015, 'dura', { e: .05 }));
+    p.push(E(-.06 + .05 * (1 - k), .02, .44 * pk, .3 * pk, 'fat', { e: .06 }));
+    if (o.effusion) p.push(E(-.06 + .05 * (1 - k), .02, .44 * pk, .3 * pk, 'fluid', { e: .06, mask: { f: 1, th: -1, inner: 1 - o.effusion } }));
+    const rk = Math.max(.2, k * (z < .85 ? 1 : .6));
+    p.push(E(-.23, -.02, .21 * rk * rv, .19 * rk * rv, 'myo', { e: .1 }));
+    p.push(E(-.24, -.02, .185 * rk * rv, .165 * rk * rv, 'blood', { e: .12 }));
+    const ro = (.16 * lv + .06 * wall) * k, ri = .16 * lv * k;
+    p.push(E(.1, .02, ro, ro, 'myo', { e: .08 }));
+    p.push(E(.1, .02, ri, ri, 'blood', { e: .1 }));
+    if (inz(z, .25, .75)) { p.push(E(.19, .1, .03 * k + .01, .03 * k + .01, 'myo', { e: .3 })); p.push(E(.05, .15, .03 * k + .01, .03 * k + .01, 'myo', { e: .3 })); }
+    if (z < .12) { p.push(E(.0, -.35, .09, .09, 'blood', { e: .2 })); }
+    return p;
+  };
+  // Koronar-CTA, gestreckte curved-MPR; z = Rotationswinkel
+  ANAT.koro = function (z, o) {
+    const p = [];
+    p.push(R(0, 0, 2.2, 2.2, 'fat', { e: .02, tex: .1 }));
+    p.push(R(0, .62, 2.2, .7, 'myo', { e: .05, tex: .1 }));
+    p.push(R(0, -.75, 2.2, .5, 'lung', { e: .05 }));
+    p.push(S(-1.15, 0, 1.15, 0, .085, 'soft', { e: .2 }));
+    p.push(S(-1.15, 0, -.3, 0, .055, 'blood', { e: .25 }));
+    p.push(S(-.3, 0, .4, 0, .047, 'blood', { e: .25 }));
+    p.push(S(.4, 0, 1.15, 0, .036, 'blood', { e: .25 }));
+    const a = z * 6.283;
+    p.push(S(-.45, 0, -.75, -.45 * Math.cos(a), .026, 'blood', { e: .3 }));
+    p.push(S(.25, 0, .55, .45 * Math.sin(a + 1), .022, 'blood', { e: .3 }));
+    p.push(E(-1.05, 0, .14, .14, 'blood', { e: .1 }));
+    return p;
+  };
+
   const REG = {
     kopf: { anat: 'kopf', fov: 230, label: 'CT/MRT Kopf' },
     thorax: { anat: 'thorax', fov: 380 },
@@ -562,7 +619,9 @@
     xknie: { anat: 'xknie', fov: 220, xr: true },
     xellenbogen: { anat: 'xellenbogen', fov: 150, xr: true },
     xschulter: { anat: 'xschulter', fov: 240, xr: true },
-    xabdomen: { anat: 'xabdomen', fov: 420, xr: true }
+    xabdomen: { anat: 'xabdomen', fov: 420, xr: true },
+    herzsax: { anat: 'herzsax', fov: 320 },
+    koro: { anat: 'koro', fov: 90 }
   };
 
   // ---------- Rasterung ----------
@@ -643,6 +702,7 @@
     (img.les || []).forEach(l => {
       if (l.view && l.view !== view) return;
       if (l.series && img._series && !l.series.includes(img._series)) return;
+      if (l.lv) { if (z < (l.z ? l.z[0] : 0) - 1e-6 || z > (l.z ? l.z[1] : 1) + 1e-6) return; const kk = heartK(z) * (l.lvs || 1), c = Object.assign({}, l); ['r', 'w', 'rx', 'ry'].forEach(q => { if (c[q] != null) c[q] *= kk; }); if (c.lvx != null) { c.x = .1 + (c.lvx) * kk; c.y = .02 + c.lvy * kk; } out.push(c); return; }
       const k = lesionScale(l, z);
       if (k > 0) out.push(scaled(l, k));
     });
@@ -705,6 +765,7 @@
   }
 
   const WIN = {
+    koro: [250, 900],
     hirn: [40, 80], subdural: [70, 220], weichteil: [50, 400], lunge: [-600, 1500], knochen: [500, 2000], leber: [70, 170], angio: [150, 700]
   };
 

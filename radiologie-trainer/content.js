@@ -154,3 +154,94 @@
     { t: 'Röntgen Handgelenk/OSG – Normalbefund', x: 'Röntgen … in 2 Ebenen. Keine Voraufnahmen.\nBefund: Regelrechte Artikulation. Kein Frakturnachweis. Keine Gelenkspaltverschmälerung. Altersentsprechende Knochenstruktur. Keine Weichteilschwellung, kein Fremdkörper.\nBeurteilung: Kein Nachweis einer knöchernen Verletzung.' }
   ];
 })();
+
+/* Kardio-Kurs: eigener Block, Schritt für Schritt */
+(function () {
+  window.RT_KLESSONS = [
+    {
+      id: 'kar-l0', t: 'Schritt 1: Anatomie, Schnittebenen und 17-Segment-Modell', cases: [], bullseye: true,
+      intro: 'Bevor du einen Herzbefund diktierst, musst du sicher sagen können, WO etwas liegt. Kardiale Bildgebung nutzt eigene Ebenen entlang der Herzachse und ein standardisiertes Segmentmodell (AHA) – damit sprechen Radiologie und Kardiologie dieselbe Sprache.',
+      schema: [
+        'Herzachsen: Kurzachse (SAX, von Basis bis Apex – Standard für Volumetrie und Segmentzuordnung), 2-Kammer-Blick (LV + LA), 3-Kammer-Blick (LVOT, Aortenklappe), 4-Kammer-Blick (alle vier Höhlen).',
+        'Orientierung in der Kurzachse: anterior oben, Septum (zum RV hin) links, lateral rechts, inferior unten. Die RV-Insertionsstellen markieren die Grenze zwischen Septum und freier Wand.',
+        '17-Segment-Modell (AHA): basal 6 Segmente (1–6), mittventrikulär 6 (7–12), apikal 4 (13–16), Apex (17). Basis = Mitralebene, Apex = Spitze.',
+        'Koronarterritorien (Näherung): RIVA/LAD → 1, 2, 7, 8, 13, 14, 17; RCA → 3, 4, 9, 10, 15; RCX → 5, 6, 11, 12, 16. Inferolateral/inferior variiert mit dem Versorgungstyp.',
+        'Koronaranatomie (SCCT-Segmente): RCA 1–3 (+4 RIVP), Hauptstamm 5, RIVA 6–8 (+ Diagonaläste 9, 10), RCX 11 und 13 (+ Marginaläste 12, 14). Versorgungstyp: rechts (~85 %), links, ausgeglichen.',
+        'Diktat-Regel: Befunde immer mit Ebene + Segment (+ Gefäß) angeben, z. B. „LGE mittventrikulär anteroseptal (Segment 8)“.'
+      ],
+      merke: ['Septum links, anterior oben – in jeder Kurzachse.', 'Jeder LGE- oder Wandbewegungsbefund bekommt Segmentnummern.', 'Territoriales Muster = ischämisch; nicht-territorial = an Kardiomyopathie/Myokarditis denken.'],
+      norm: [['Segmente gesamt', '17 (6 + 6 + 4 + 1)'], ['Rechtsversorgungstyp', 'ca. 85 %'], ['Hauptstamm-Länge', 'ca. 5–15 mm']]
+    },
+    {
+      id: 'kar-l1', t: 'Schritt 2: Kalk-Scoring und Koronar-CTA', cases: ['kar-kalk', 'kar-cad'],
+      intro: 'Kardio-CT ist in Praxen und Kliniken Routine: Kalk-Scoring zur Risikostratifizierung asymptomatischer Patienten, Koronar-CTA zum Ausschluss einer stenosierenden KHK bei niedriger bis intermediärer Vortestwahrscheinlichkeit.',
+      schema: [
+        'Technik nennen: EKG-Triggerung (prospektiv/retrospektiv), Herzfrequenz, Betablocker/Nitro, Bildqualität, nicht beurteilbare Segmente.',
+        'Kalk-Score: Agatston gesamt und gefäßweise (LM, LAD, RCX, RCA), Perzentile (MESA), CAC-DRS (A0–A3 / N).',
+        'Koronar-CTA gefäßweise: Versorgungstyp → Hauptstamm → RIVA (mit Diagonalästen) → RCX (mit Marginalästen) → RCA.',
+        'Je Läsion: Segment, Plaquetyp (kalzifiziert, gemischt, nicht kalzifiziert), Stenosegrad in Kategorien (0 / 1–24 / 25–49 / 50–69 / 70–99 / 100 %), High-Risk-Merkmale.',
+        'High-Risk-Plaque: positives Remodeling, Low-attenuation-Plaque (<30 HE), Spotty Calcification, Napkin-Ring-Zeichen.',
+        'Zusammenfassung: CAD-RADS 2.0 mit Modifiern (P, HRP, N, S, G, I, E) + Handlungsempfehlung.',
+        'Extrakardiale Befunde (Lunge, Mediastinum, Oberbauch) nicht vergessen.'
+      ],
+      merke: ['Kalk-Score sagt etwas über Risiko, nichts über Stenosen.', 'Blooming durch Kalk überschätzt Stenosen – im Zweifel „mindestens mittelgradig, durch Kalk eingeschränkt beurteilbar“.', 'CAD-RADS 0 = sehr gute negative Prädiktion.'],
+      norm: [['Ziel-Herzfrequenz CTA', '< 60–65/min'], ['Agatston-Schwelle', '130 HE'], ['CAD-RADS 3', '50–69 % Stenose'], ['CAD-RADS 4A', '70–99 % (1–2 Gefäße)']]
+    },
+    {
+      id: 'kar-l2', t: 'Schritt 3: Kardio-MRT – Sequenzen und Befundschema', cases: ['kar-dcm'],
+      intro: 'Die Kardio-MRT beantwortet drei Fragen: Wie gut pumpt das Herz (Cine), ist das Myokard entzündet oder ödematös (T2, Mapping), und wo ist Narbe/Fibrose (LGE)? Wer die Sequenzen in dieser Reihenfolge durchgeht, diktiert strukturiert.',
+      schema: [
+        'Cine-SSFP (Blut hell): Volumetrie LV/RV (EDV, ESV, SV, EF, Masse – indexiert auf KOF), regionale Wandbewegung (normo-, hypo-, a-, dyskinetisch), Wanddicke enddiastolisch, Klappen (qualitativ).',
+        'T2-gewichtet (STIR) / T2-Mapping: Myokardödem (akuter Infarkt, Myokarditis, Takotsubo).',
+        'Natives T1-Mapping und ECV: diffuse Fibrose, Amyloid (stark ↑), Fabry (T1 ↓), Eisen (T1 ↓; T2* < 20 ms).',
+        'Perfusion (Stress/Ruhe): induzierbare Ischämie (subendokardial betontes Defizit im Territorium).',
+        'LGE (Spätanreicherung, 10–15 min nach Gadolinium, PSIR): Muster – subendokardial/transmural (ischämisch), subepikardial, midmyokardial, an RV-Insertionsstellen, diffus.',
+        'Perikard: Erguss, Verdickung, Enhancement. Extrakardial: Pleura, Lunge, Leber.',
+        'Beurteilung: Funktion → Gewebe (Ödem/Fibrose, Muster) → Diagnose/Klassifikation → Empfehlung.'
+      ],
+      merke: ['Volumina immer indexiert und mit Normwerten (alters-/geschlechtsabhängig).', 'LGE-Muster ist der Schlüssel zur Ätiologie.', 'Mapping-Normwerte sind gerätespezifisch – Referenz des eigenen Zentrums angeben.'],
+      norm: [['LVEF', '≥ 55–57 %'], ['LVEDVi (Männer)', 'ca. 57–105 ml/m²'], ['LVEDVi (Frauen)', 'ca. 56–96 ml/m²'], ['LV-Wanddicke enddiastolisch', '≤ 11–12 mm'], ['RVEF', '≥ 48–50 %'], ['ECV', 'ca. 22–28 %']]
+    },
+    {
+      id: 'kar-l3', t: 'Schritt 4: Ischämie, Infarkt und Vitalität', cases: ['kar-infarkt'],
+      intro: 'Ischämische Narben folgen dem „Wellenfront-Prinzip“: Sie beginnen subendokardial und dehnen sich mit der Ischämiedauer Richtung Epikard aus – immer im Versorgungsgebiet eines Gefäßes.',
+      schema: [
+        'Territorium bestimmen (Segmente → Gefäß).',
+        'Transmuralität je Segment schätzen: 0, 1–25, 26–50, 51–75, 76–100 %.',
+        'Akut vs. chronisch: Ödem (T2) + MVO = akut/subakut; Wandverdünnung, kein Ödem, ggf. Fettmetaplasie = chronisch.',
+        'Mikrovaskuläre Obstruktion (dunkler Kern im LGE) und intramyokardiale Blutung (T2* dunkel) benennen.',
+        'Komplikationen: LV-Thrombus (apikal!), Aneurysma, Ventrikelseptumdefekt, Perikarderguss.',
+        'Vitalitätsaussage: <50 % Transmuralität → Funktionserholung nach Revaskularisation wahrscheinlich.'
+      ],
+      merke: ['Ischämisches LGE ist IMMER subendokardial beteiligt.', 'Thrombus ist im LGE mit langer TI schwarz.', 'MVO und Infarktgröße sind starke Prognosefaktoren.'],
+      norm: [['Vitalität wahrscheinlich', 'LGE < 50 % transmural'], ['Erholung unwahrscheinlich', 'LGE > 50 % transmural']]
+    },
+    {
+      id: 'kar-l4', t: 'Schritt 5: Myokarditis und Kardiomyopathien', cases: ['kar-myokarditis', 'kar-hcm', 'kar-amyloid', 'kar-dcm'],
+      intro: 'Bei nicht-ischämischen Erkrankungen führt dich das LGE-Muster zur Diagnose. Lerne die Muster wie Vokabeln.',
+      schema: [
+        'Myokarditis: subepikardial/midmyokardial, typisch inferolateral; Ödem (T2) + T1/ECV ↑ → Lake-Louise-Kriterien 2018.',
+        'Dilatative KMP: dilatierter LV, EF ↓, ggf. septales Midwall-LGE (Prognosemarker).',
+        'Hypertrophe KMP: Wanddicke ≥15 mm (meist septal asymmetrisch), fleckiges LGE an den RV-Insertionsstellen, SAM/LVOT-Obstruktion, apikales Aneurysma?',
+        'Amyloidose: konzentrische Hypertrophie, diffuses subendokardiales LGE, Nullungsproblem, ECV > 40 %.',
+        'Sarkoidose: fleckig, septal basal/RV-seitig, oft subepikardial + midmyokardial, extrakardiale Befunde (Lymphknoten).',
+        'Weitere: Morbus Fabry (inferolateral basal, T1 ↓), ARVC (RV-Dilatation, Aneurysmen, RV-LGE), Takotsubo (apikales Ballooning, Ödem, kein LGE).'
+      ],
+      merke: ['Subendokardial + Territorium = Infarkt; alles andere = nicht-ischämisch.', 'HCM: Wanddicke senkrecht in der Kurzachse messen.', 'Amyloid-Verdacht → Szintigraphie + Leichtketten empfehlen.'],
+      norm: [['HCM-Schwelle', '≥ 15 mm (≥ 13 mm bei Familienanamnese)'], ['ECV Amyloidose', 'meist > 40 %'], ['LGE ≥ 15 % LV-Masse (HCM)', 'SCD-Risikomodifikator']]
+    },
+    {
+      id: 'kar-l5', t: 'Schritt 6: Perikard und kardiale Notfälle im CT', cases: ['kar-perikard', 'thx-le', 'thx-dissektion'],
+      intro: 'Viele Herzbefunde stellst du im ganz normalen Notfall-CT: Perikarderguss/Tamponade, Rechtsherzbelastung bei Lungenembolie, Aortendissektion. Die Lektion verknüpft den Kardio-Block mit dem Thorax-Notfall.',
+      schema: [
+        'Perikarderguss: Breite (diastolisch), Verteilung (zirkumferentiell/lokulär), Dichte (Transsudat < 10 HE, Exsudat > 20 HE, Blut > 60 HE), Perikardverdickung/-knoten.',
+        'Tamponadezeichen: komprimierter RA/RV, Septumdeviation, gestaute VCI und Lebervenen mit KM-Reflux.',
+        'Rechtsherzbelastung bei LAE: RV/LV > 1, Septumabflachung, KM-Reflux.',
+        'Aortendissektion: Flap, Ausdehnung, Perikarderguss (Ruptur ins Perikard!), Koronarbeteiligung.',
+        'Perikarditis/Konstriktion: verdicktes (> 4 mm), anreicherndes oder verkalktes Perikard, tubulär konfigurierter Ventrikel, dilatierte Vorhöfe.'
+      ],
+      merke: ['Tamponade ist eine klinische Diagnose – CT-Zeichen sofort telefonisch melden.', 'Perikarderguss bei Typ-A-Dissektion = Notfall-OP.'],
+      norm: [['Perikarddicke', '≤ 2–3 mm (> 4 mm pathologisch)'], ['Ergussgröße groß', '> 20 mm'], ['Truncus pulmonalis', '≤ 29 mm']]
+    }
+  ];
+})();
