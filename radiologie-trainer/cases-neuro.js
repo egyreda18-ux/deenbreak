@@ -316,7 +316,7 @@
   });
 
   L.push({
-    id: 'neuro-meningeom', cat: 'Neuro', mod: 'MRT', lvl: 1, ort: 'Praxis', title: 'Meningeom rechts parietal', side: 'rechts', measure: true,
+    id: 'neuro-meningeom', cat: 'Neuro', mod: 'MRT', lvl: 1, ort: 'Praxis', title: 'Meningeom links frontal', side: 'links', measure: true,
     klinik: '66-jährige Patientin, MRT wegen Schwindel. Kein fokal-neurologisches Defizit.',
     frage: 'Raumforderung?',
     img: {
@@ -326,18 +326,18 @@
         E(-.39, .2, .025, .13, 'csf', { z: [.56, .76], e: .4 })]
     },
     find: [
-      { t: 'Extraaxiale, breitbasig der Dura anliegende Raumforderung rechts parietal', w: 3, crit: true, k: ['extraaxial', 'dural', 'breitbasig', 'durabasis'] },
+      { t: 'Extraaxiale, breitbasig der Dura anliegende Raumforderung links frontal', w: 3, crit: true, k: ['extraaxial', 'dural', 'breitbasig', 'durabasis'] },
       { t: 'Homogenes kräftiges KM-Enhancement', w: 2, k: ['homogen', 'enhancement', 'anreicher', 'kontrastmittelaufnahme'] },
       { t: 'Dural tail', w: 2, k: ['dural tail', 'duraschwanz', 'dura-schwanz', 'tail'] },
       { t: 'Liquorspalt (CSF cleft) zum Kortex', w: 1, k: ['liquorspalt', 'cleft', 'liquorsaum'] },
       { t: 'Kein perifokales Ödem / keine relevante Raumforderung', w: 1, neg: true, k: ['oedem', 'ödem'] },
       { t: 'Größe gemessen', w: 1, k: ['mm', 'cm'] }
     ],
-    dx: { t: 'Meningeom rechts parietal (Konvexitätsmeningeom)', k: ['meningeom'] },
+    dx: { t: 'Meningeom links frontal (Konvexitätsmeningeom)', k: ['meningeom'] },
     cls: { n: 'WHO-Grad Meningeom', a: 'Bildmorphologisch am ehesten WHO-Grad 1 (histologische Sicherung nötig)', k: ['who', 'grad'], info: 'WHO-Grad 1 (ca. 80 %), Grad 2 atypisch (u. a. Hirninvasion), Grad 3 anaplastisch. Hinweise auf höhergradig: Ödem, Nekrose, Hirninvasion, unscharfe Grenze, Knochendestruktion. Bei kleinen asymptomatischen Meningeomen meist MRT-Verlaufskontrolle.' },
     ddx: ['Durale Metastase', 'Hämangioperizytom/solitärer fibröser Tumor', 'Lymphom der Dura'],
-    befund: 'Keine Voraufnahmen. Extraaxiale, breitbasig der Dura der rechten parietalen Konvexität aufsitzende Raumforderung von ca. 28 x 26 x 25 mm. T2 annähernd kortexisointens, nach KM homogenes kräftiges Enhancement mit Ausläufer entlang der benachbarten Dura („dural tail“). Erhaltener Liquorspalt zum angrenzenden Kortex. Kein perifokales Ödem. Geringe Pelottierung des Kortex, keine Mittellinienverlagerung. Keine weiteren Raumforderungen.',
-    beurteilung: 'Extraaxiale, homogen KM-anreichernde Raumforderung rechts parietal (28 mm) mit dural tail und Liquorspalt – typisch für ein Konvexitätsmeningeom (bildmorphologisch WHO-Grad 1 wahrscheinlich). Kein Ödem, keine relevante Raumforderung.\nEmpfehlung: neurochirurgische Vorstellung bzw. MRT-Verlaufskontrolle in 6–12 Monaten.',
+    befund: 'Keine Voraufnahmen. Extraaxiale, breitbasig der Dura der linken frontalen Konvexität (parasagittal) aufsitzende Raumforderung von ca. 28 x 26 x 25 mm. T2 annähernd kortexisointens, nach KM homogenes kräftiges Enhancement mit Ausläufer entlang der benachbarten Dura („dural tail“). Erhaltener Liquorspalt zum angrenzenden Kortex. Kein perifokales Ödem. Geringe Pelottierung des Kortex, keine Mittellinienverlagerung. Keine weiteren Raumforderungen.',
+    beurteilung: 'Extraaxiale, homogen KM-anreichernde Raumforderung links frontal (28 mm) mit dural tail und Liquorspalt – typisch für ein Konvexitätsmeningeom (bildmorphologisch WHO-Grad 1 wahrscheinlich). Kein Ödem, keine relevante Raumforderung.\nEmpfehlung: neurochirurgische Vorstellung bzw. MRT-Verlaufskontrolle in 6–12 Monaten.',
     phr: ['„Extraaxiale, breitbasig der Dura aufsitzende Raumforderung.“', '„Homogenes KM-Enhancement mit dural tail.“', '„Erhaltener Liquorspalt zum Kortex“ (beweist extraaxiale Lage).'],
     pit: ['Dural tail ist nicht spezifisch (auch bei Metastasen).', 'Hyperostose der angrenzenden Kalotte im CT ist typisch für Meningeom.'],
     rp: 'meningioma', ra: 'brain tumor extra-axial'

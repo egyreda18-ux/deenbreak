@@ -115,8 +115,8 @@
   });
 
   L.push({
-    id: 'thx-erguss', cat: 'Thorax', mod: 'Röntgen', lvl: 1, ort: 'Beides', title: 'Pleuraerguss links', side: 'links',
-    klinik: '71-jährige Patientin mit bekanntem Mammakarzinom links (Z. n. Mastektomie), zunehmende Belastungsdyspnoe seit 2 Wochen.',
+    id: 'thx-erguss', cat: 'Thorax', mod: 'Röntgen', lvl: 1, ort: 'Beides', title: 'Pleuraerguss rechts', side: 'rechts',
+    klinik: '71-jährige Patientin mit bekanntem Mammakarzinom rechts (Z. n. Mastektomie), zunehmende Belastungsdyspnoe seit 2 Wochen.',
     frage: 'Erguss? Metastasen?',
     img: {
       reg: 'xthorax', series: ['xr'], views: ['pa', 'lat'],
@@ -124,17 +124,17 @@
         E(.1, .7, .7, .22, 'soft', { view: 'lat', e: .2 }), S(.55, .35, .55, .7, .1, 'soft', { view: 'lat', e: .5 })]
     },
     find: [
-      { t: 'Homogene Verschattung linksbasal mit Verlust des Sinus phrenicocostalis', w: 3, crit: true, k: ['erguss', 'erguß', 'sinus', 'randwinkel', 'verschattung'] },
+      { t: 'Homogene Verschattung rechtsbasal mit Verlust des Sinus phrenicocostalis', w: 3, crit: true, k: ['erguss', 'erguß', 'sinus', 'randwinkel', 'verschattung'] },
       { t: 'Nach lateral ansteigende, konkave Begrenzung (Meniskuszeichen / Ellis-Damoiseau-Linie)', w: 2, k: ['meniskus', 'ellis', 'damoiseau', 'konkav', 'ansteigend'] },
       { t: 'Mengenabschätzung (mittelgroß, ca. 1 l)', w: 1, k: ['ml', 'liter', ' l ', 'mittelgross', 'mittelgroß', 'gross', 'groß', 'menge'] },
       { t: 'Keine Mediastinalverlagerung zur Gegenseite', w: 1, neg: true, k: ['mediastinum', 'mediastinal', 'verlagerung'] },
       { t: 'Dahinterliegende Lunge nicht beurteilbar / Empfehlung CT/Sono', w: 1, k: ['nicht beurteilbar', 'eingeschraenkt', 'eingeschränkt', 'ct', 'sonograph', 'punktion'] }
     ],
-    dx: { t: 'Mittelgroßer Pleuraerguss links (bei Mammakarzinom DD maligner Erguss)', k: ['pleuraerguss', 'pleuraerguß', 'erguss', 'erguß'] },
+    dx: { t: 'Großer Pleuraerguss rechts (bei Mammakarzinom DD maligner Erguss)', k: ['pleuraerguss', 'pleuraerguß', 'erguss', 'erguß'] },
     cls: { n: 'Mengenabschätzung im Röntgen', a: 'Sinus verstrichen ab ca. 200 ml (pa), ca. 50 ml (lateral); bis Hilushöhe ca. 1–1,5 l', k: ['ml', 'liter', '1 l', 'mittelgroß', 'groß'], info: 'Faustregeln: Abstumpfung des lateralen Sinus ab ~200 ml (pa), dorsaler Sinus in der Seitaufnahme ab ~50 ml; Verschattung bis Hilushöhe ~1–1,5 l; kompletter „white-out“ mit Verlagerung zur Gegenseite = massiver Erguss. Sonographie zur Quantifizierung und Punktion.' },
     ddx: ['Atelektase (Volumenminderung, Verlagerung zur selben Seite)', 'Pleurakarzinose/Pleuraschwarte', 'Subpulmonaler Erguss (Zwerchfellhochstand vortäuschend)'],
-    befund: 'Keine Voraufnahmen. Homogene Verschattung des linken Unterfeldes bis etwa Höhe des 8. dorsalen Rippenbogens mit lateral ansteigender, konkaver Begrenzung (Ellis-Damoiseau-Linie) und Verlust des linken Sinus phrenicocostalis, auch im dorsalen Sinus der Seitaufnahme. Keine Mediastinalverlagerung. Die dahinter gelegenen Lungenabschnitte sind nicht beurteilbar. Rechts kein Erguss. Herz soweit abgrenzbar normal groß. Keine abgrenzbaren Rundherde. Z. n. Mastektomie links (vermehrte Transparenz der linken Thoraxweichteile).',
-    beurteilung: 'Mittelgroßer Pleuraerguss links (geschätzt ca. 1 l), bei bekanntem Mammakarzinom DD maligner Erguss. Dahinterliegende Lunge nicht beurteilbar.\nEmpfehlung: sonographisch gesteuerte diagnostische Punktion (Zytologie), ggf. CT-Thorax zum Staging.',
+    befund: 'Keine Voraufnahmen. Homogene Verschattung des rechten Unterfeldes bis etwa Höhe des Hilus mit lateral ansteigender, konkaver Begrenzung (Ellis-Damoiseau-Linie) und Verlust des rechten Sinus phrenicocostalis, auch im dorsalen Sinus der Seitaufnahme. Keine Mediastinalverlagerung. Die dahinter gelegenen Lungenabschnitte sind nicht beurteilbar. Rechts kein Erguss. Herz soweit abgrenzbar normal groß. Keine abgrenzbaren Rundherde. Z. n. Mastektomie rechts (vermehrte Transparenz der rechten Thoraxweichteile).',
+    beurteilung: 'Großer Pleuraerguss rechts (geschätzt ca. 1,5 l), bei bekanntem Mammakarzinom DD maligner Erguss. Dahinterliegende Lunge nicht beurteilbar.\nEmpfehlung: sonographisch gesteuerte diagnostische Punktion (Zytologie), ggf. CT-Thorax zum Staging.',
     phr: ['„Lateral ansteigende, konkave Begrenzung (Meniskuszeichen).“', '„Verlust des Sinus phrenicocostalis.“', '„Die dahinterliegenden Lungenabschnitte sind nicht beurteilbar.“'],
     pit: ['Im Liegen verteilt sich der Erguss dorsal → nur diffuse Transparenzminderung („Schleier“).', 'Zwerchfellhochstand vs. subpulmonaler Erguss: Magenblase-Zwerchfell-Abstand >2 cm.'],
     rp: 'pleural effusion meniscus sign', ra: 'chest x-ray pleural effusion'
