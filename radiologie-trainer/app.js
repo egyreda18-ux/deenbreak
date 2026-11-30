@@ -74,7 +74,7 @@
   function regName(c) { const r = c.img.reg; return ({ kopf: 'Kopf', thorax: 'Thorax', abdomen: 'Abdomen', becken: 'Becken', lws: 'LWS', knie: 'Knie', schulter: 'Schulter', xthorax: 'Thorax', xhand: 'Handgelenk', xosg: 'OSG', xbecken: 'Becken/Hüfte', xknie: 'Knie', xellenbogen: 'Ellenbogen', xschulter: 'Schulter', xabdomen: 'Abdomen', herzsax: 'Herz (Kurzachse)', koro: 'Koronarien' })[r] || r; }
   function caseRow(c, dayD) {
     const b = best(c.id);
-    return `<div class="item"><div class="grow"><button class="linkish" data-open="${c.id}" ${dayD ? `data-day="${dayD}"` : ''}><div style="font-weight:600">${caseLabel(c)}</div><div class="row small muted" style="gap:6px;margin-top:3px"><span class="tag${c.cat === 'MSK' ? ' msk' : c.cat === 'Kardio' ? ' kar' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik + Praxis' : c.ort)}</span><span class="tag">Stufe ${c.lvl}</span></div></button></div>${scorePill(b)}</div>`;
+    return `<div class="item"><div class="grow"><button class="linkish" data-open="${c.id}" ${dayD ? `data-day="${dayD}"` : ''}><div style="font-weight:600">${caseLabel(c)}</div><div class="row small muted" style="gap:6px;margin-top:3px"><span class="tag${c.cat === 'MSK' ? ' msk' : c.cat === 'Kardio' ? ' kar' : ''}">${esc(c.cat)}</span><span class="tag">${esc(c.mod)}</span><span class="tag">${esc(c.ort === 'Beides' ? 'Klinik + Praxis' : c.ort)}</span><span class="tag">Stufe ${c.lvl}</span>${REAL.has(c.id) ? '<span class="tag" style="border-color:var(--good);color:var(--good)">echte Bilder</span>' : ''}</div></button></div>${scorePill(b)}</div>`;
   }
   function bindOpen(root) { root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { CTX.day = b.dataset.day ? +b.dataset.day : null; go('fall-' + b.dataset.open); })); }
   const CTX = { day: null };
@@ -118,7 +118,7 @@
         </section>
       </div>
       <section class="card row" style="justify-content:space-between"><div style="min-width:0;flex:1"><div class="eyebrow">Zusatzblock</div><h2 style="margin-top:2px">Kardio-Kurs</h2><p class="small muted" style="margin-top:4px">${KLESSONS.length} Schritte von Anatomie und Segmentmodell bis Kardiomyopathien – ${CASES.filter(c => c.cat === 'Kardio' && done(c.id)).length}/${CASES.filter(c => c.cat === 'Kardio').length} Fälle gelöst. Ideal an den Wiederholungstagen 7, 14, 21 oder zusätzlich.</p></div><a class="btn" href="#kardio">Kardio-Kurs öffnen</a></section>
-      <section class="card flat small muted">Die Bilder sind schematische, scrollbare Simulationen (keine echten Patientendaten). Zu jedem Fall gibt es Links zu echten Fällen auf Radiopaedia und zu Radiology Assistant; eigene Bildserien kannst du im Viewer laden.</section>
+      <section class="card flat small muted"><b>Echte Bilder:</b> Öffne im Fall den Radiopaedia-Link, speichere die Bilder der passenden Serie und lade sie mit „Echte Bilder hinzufügen“ – sie bleiben für diesen Fall auf deinem Gerät gespeichert und erscheinen ab dann statt der Simulation. Fälle mit echten Bildern sind in der Liste grün markiert.</section>
     </div>`;
     bindOpen(app);
     $('#startday').onclick = () => { const next = cs.find(id => !(ST.res[id] || []).some(r => r.day === d.d)) || cs[0]; CTX.day = d.d; go('fall-' + next); };
@@ -538,6 +538,21 @@ ${txt}`;
     });
   }
 
+  // ---------- Echte Bilder (IndexedDB, nur auf diesem Gerät) ----------
+  const IDB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => { try { const q = indexedDB.open('rt-real-images', 1); q.onupgradeneeded = () => q.result.createObjectStore('img'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); } catch (e) { rej(e); } }));
+    const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('img', mode); const s = t.objectStore('img'); const out = fn(s); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }));
+    return {
+      get: id => tx('readonly', s => s.get(id)).catch(() => null),
+      set: (id, v) => tx('readwrite', s => s.put(v, id)).catch(() => null),
+      del: id => tx('readwrite', s => s.delete(id)).catch(() => null),
+      keys: () => tx('readonly', s => s.getAllKeys()).catch(() => [])
+    };
+  })();
+  let REAL = new Set();
+  IDB.keys().then(k => { REAL = new Set(k || []); });
+
   // ---------- Viewer ----------
   function makeViewer(root, c) {
     const E = window.RTEngine;
@@ -553,10 +568,12 @@ ${txt}`;
         <span class="sep"></span>
         <button class="chip" data-mode="scroll" aria-pressed="true">${views ? 'Ebene' : 'Scrollen'}</button><button class="chip" data-mode="window" aria-pressed="false">Fenster</button><button class="chip" data-mode="measure" aria-pressed="false">Messen</button>
         <button class="chip" id="vreset">Zurücksetzen</button>
-        <label class="chip" style="cursor:pointer">Eigene Bilder<input type="file" accept="image/*" multiple hidden id="own"></label>
+        <label class="chip" style="cursor:pointer" id="ownlbl">Echte Bilder hinzufügen<input type="file" accept="image/*" multiple hidden id="own"></label>
+        <button class="chip" id="realtoggle" hidden>Simulation zeigen</button>
+        <button class="chip" id="realdel" hidden>Echte Bilder entfernen</button>
       </div>
       <div class="vslider"><input type="range" min="0" max="${n - 1}" value="${st.idx}" id="sl" aria-label="Schicht"><span id="slv"></span></div>
-      <p class="vnote">Schematische Simulation zum Diktieren – keine echten Patientenbilder. Echte Bilder: <a href="https://radiopaedia.org/search?lang=us&scope=cases&q=${encodeURIComponent(c.rp)}" target="_blank" rel="noopener">Radiopaedia ↗</a></p>`;
+      <p class="vnote" id="vnote"></p>`;
     const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
     const off = document.createElement('canvas'); off.width = off.height = E.SIZE; const octx = off.getContext('2d');
     const cache = new Map();
@@ -582,7 +599,7 @@ ${txt}`;
       // Overlay
       ctx.font = '500 15px "IBM Plex Mono", monospace'; ctx.fillStyle = '#e9eef0'; ctx.textBaseline = 'top';
       const total = st.own ? st.own.length : n, cur = st.own ? st.ownIdx : st.idx;
-      const sName = st.own ? 'Eigene Bilder' : (views ? 'Röntgen ' + (VIEWN[views[st.idx]] || views[st.idx]) : serLabel(st.ser));
+      const sName = st.own ? 'Echte Bilder' : (views ? 'Röntgen ' + (VIEWN[views[st.idx]] || views[st.idx]) : serLabel(st.ser));
       ctx.fillText(sName, 12, 10);
       ctx.fillStyle = '#9fb3bb'; ctx.fillText(`${c.mod} ${regName(c)}`, 12, 30);
       ctx.textAlign = 'right'; ctx.fillStyle = '#e9eef0'; ctx.fillText(`${views && !st.own ? 'Ebene' : 'Bild'} ${cur + 1}/${total}`, W - 12, 10);
@@ -647,11 +664,30 @@ ${txt}`;
     root.querySelector('#sl').addEventListener('input', e => setIdx(+e.target.value));
     root.querySelectorAll('[data-ser]').forEach(b => b.onclick = () => { st.ser = b.dataset.ser; st.wl = E.defaultWL(img, st.ser); root.querySelectorAll('[data-ser]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawWpre(); draw(); prefetch(); });
     root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; cv.className = 'mode-' + st.mode; root.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (st.mode !== 'measure') { st.meas = null; draw(); } });
-    root.querySelector('#vreset').onclick = () => { st.wl = E.defaultWL(img, st.ser); st.filt = [1, 1]; st.meas = null; if (st.own) { st.own = null; drawWpre(); } draw(); };
+    root.querySelector('#vreset').onclick = () => { st.wl = E.defaultWL(img, st.ser); st.filt = [1, 1]; st.meas = null; draw(); };
+    const rpq = encodeURIComponent(c.rp);
+    let realImgs = null;
+    function note() {
+      const n = root.querySelector('#vnote');
+      const links = `<a href="https://radiopaedia.org/search?lang=us&scope=cases&q=${rpq}" target="_blank" rel="noopener">Radiopaedia-Fälle ↗</a> · <a href="https://duckduckgo.com/?q=${encodeURIComponent('site:radiologyassistant.nl ' + c.ra)}" target="_blank" rel="noopener">Radiology Assistant ↗</a>`;
+      n.innerHTML = realImgs ? `Echte Bilder (${realImgs.length}), auf diesem Gerät gespeichert. Quelle beim Speichern notieren (Radiopaedia: CC BY-NC-SA, nur privat). Weitere: ${links}` : `<b style="color:#f2d675">Noch keine echten Bilder für diesen Fall.</b> So geht's: ${links} öffnen → passenden Fall wählen → Bilder der Serie speichern (Bildschirmfotos genügen, in Reihenfolge benennen) → „Echte Bilder hinzufügen“. Sie bleiben dann für diesen Fall gespeichert. Bis dahin: schematische Simulation.`;
+      root.querySelector('#realtoggle').hidden = !realImgs; root.querySelector('#realdel').hidden = !realImgs;
+      root.querySelector('#realtoggle').textContent = st.own ? 'Simulation zeigen' : 'Echte Bilder zeigen';
+      root.querySelector('#ownlbl').firstChild.textContent = realImgs ? 'Bilder ersetzen' : 'Echte Bilder hinzufügen';
+    }
+    const toImgs = blobs => Promise.all(blobs.map(b => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = URL.createObjectURL(b); }))).then(a => a.filter(Boolean));
+    function showReal(ims) { realImgs = ims.length ? ims : null; st.own = realImgs; st.ownIdx = 0; st.meas = null; drawWpre(); draw(); note(); }
+    root.querySelector('#realtoggle').onclick = () => { st.own = st.own ? null : realImgs; st.ownIdx = 0; st.meas = null; drawWpre(); draw(); note(); };
+    root.querySelector('#realdel').onclick = e => {
+      const b = e.currentTarget;
+      if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Wirklich entfernen?'; setTimeout(() => { if (document.body.contains(b)) { b.dataset.confirm = ''; b.textContent = 'Echte Bilder entfernen'; } }, 4000); return; }
+      IDB.del(c.id).then(() => { REAL.delete(c.id); st.own = null; realImgs = null; drawWpre(); draw(); note(); toast('Echte Bilder entfernt'); });
+    };
+    IDB.get(c.id).then(rec => { if (rec && rec.blobs && rec.blobs.length) toImgs(rec.blobs).then(showReal); else note(); });
     root.querySelector('#own').addEventListener('change', e => {
       const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
       if (!files.length) return;
-      Promise.all(files.map(f => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = URL.createObjectURL(f); }))).then(ims => { st.own = ims.filter(Boolean); st.ownIdx = 0; drawWpre(); draw(); toast(st.own.length + ' Bild(er) geladen – „Zurücksetzen“ kehrt zur Simulation zurück.'); });
+      toImgs(files).then(ims => { if (!ims.length) { toast('Keine lesbaren Bilder.'); return; } showReal(ims); IDB.set(c.id, { blobs: files, t: Date.now() }).then(() => { REAL.add(c.id); toast(ims.length + ' echte Bild(er) für diesen Fall gespeichert'); }); e.target.value = ''; });
     });
     drawWpre(); draw(); prefetch();
     return { destroy() { clearTimeout(pf); cache.clear(); } };
